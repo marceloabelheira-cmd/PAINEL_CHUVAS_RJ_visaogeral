@@ -440,6 +440,93 @@ a.prod-fe .go{margin-left:auto;flex:none;font:700 14px var(--f-display);letter-s
 .calnav button:disabled{opacity:.35;cursor:default}
 .calnav select{min-width:0;max-width:100%;font:600 15px var(--f-display);color:var(--fg);background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:5px 8px}
 @media (max-width:600px){.calnav{gap:4px}.calnav button{width:30px}}
+
+.crit .cdet{margin:6px 0 0;padding-top:6px;border-top:1px dashed var(--line);font-size:13px;line-height:1.4;color:var(--muted)}
+
+/* ---- Editor de município (envia ao Google Form) ---- */
+button.upd{border:0;cursor:pointer}
+a.upd,button.upd{display:inline-flex;align-items:center;gap:6px;background:var(--orange);color:#fff;text-decoration:none;border-radius:8px;padding:7px 12px;font:700 14px var(--f-display);letter-spacing:.06em;text-transform:uppercase}
+.edbar{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff;border-radius:10px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;box-shadow:0 6px 18px rgba(10,20,50,.18)}
+.edbar small{display:block;font:600 11.5px var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:#ffb58f}
+.edbar b{font:700 24px/1.1 var(--f-display)}
+.edbar .ev{color:#c9d2ea;font-size:14px;margin-left:6px}
+.edbar .acts{display:flex;gap:8px;flex-wrap:wrap}
+.edbar button{border-radius:8px;padding:8px 14px;font:700 14px var(--f-display);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.edbar .env{background:var(--orange);color:#fff;border:0}
+.edbar .env:disabled{opacity:.5;cursor:not-allowed}
+.edbar .canc{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+.edid{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end}
+.edid label{display:grid;gap:3px;font:600 12px var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.edid select,.edid input[type=date],.edid input[type=text]{font:500 15px var(--f-body);color:var(--fg);background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+.edfo{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:14px}
+.edcrits{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
+.edc{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel);display:grid;gap:6px;align-content:start}
+.edc.tem{border-color:var(--accent)}
+.edc h3{margin:0;font:700 16px var(--f-display);display:flex;justify-content:space-between;gap:8px}
+.edc h3 span{font:600 12px var(--f-display);color:var(--muted);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.edt{display:grid;grid-template-columns:20px minmax(0,1fr) 64px;gap:6px;align-items:center;font-size:14px;line-height:1.3;padding:3px 4px;border-radius:6px}
+.edt input[type=checkbox]{width:17px;height:17px;margin:0}
+.edt input[type=number]{width:64px;font:500 14px var(--f-body);padding:3px 5px;border:1px solid var(--line);border-radius:5px;background:var(--panel2);color:var(--fg)}
+.edt input[type=number]:disabled{opacity:.35}
+.edt .w{color:var(--muted);font-size:12px}
+.edt.add{background:color-mix(in srgb,#2e9e4f 14%,transparent)}
+.edt.mud{background:color-mix(in srgb,#e0a21b 18%,transparent)}
+.edt.rem{background:color-mix(in srgb,#c0392b 14%,transparent)}
+.edt.rem span.t{text-decoration:line-through}
+.edt .tag{font:700 10.5px var(--f-display);letter-spacing:.06em;text-transform:uppercase;margin-left:6px}
+.edt.add .tag{color:#2e7d32}.edt.mud .tag{color:#9a6a00}.edt.rem .tag{color:#b3261e}
+.edc textarea{font:400 14px/1.4 var(--f-body);color:var(--fg);background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:6px 8px;min-height:54px;resize:vertical;width:100%}
+.edc textarea.mud{border-color:#e0a21b;box-shadow:0 0 0 1px #e0a21b}
+.edres{font-size:14px}
+.edres ul{margin:4px 0 0;padding-left:18px}
+.edmsg{padding:10px 12px;border-radius:8px;font-size:14px;background:var(--panel2);border:1px solid var(--line)}
+.edmsg.ok{border-color:#2e9e4f}.edmsg.err{border-color:#c0392b}
+@media (max-width:600px){.edbar{padding:8px 12px}.edbar b{font-size:20px}.edbar button{padding:6px 12px;font-size:13px}.edcrits{grid-template-columns:minmax(0,1fr)}}
+/* ---- Rios agora (ANA · Hidrotelemetria) ---- */
+:root{--sobe:#c0392b;--desce:#2b6cb0;--est:#7a8699}
+:root[data-theme="dark"]{--sobe:#ef6a5b;--desce:#6aa5e8;--est:#8f9bb0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--sobe:#ef6a5b;--desce:#6aa5e8;--est:#8f9bb0}}
+.rioschip{display:inline-flex;align-items:center;gap:9px;margin-left:auto;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:7px 12px;color:#fff;cursor:pointer;text-align:left}
+.rioschip[hidden]{display:none}
+.rioschip:hover,.rioschip:focus-visible{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35)}
+.rioschip svg{width:20px;height:20px;flex:none;opacity:.9}
+.rioschip b{display:block;font:700 13px var(--f-display);letter-spacing:.1em;text-transform:uppercase}
+.rioschip small{display:block;font:500 12px var(--f-body);color:#c3cde6;white-space:nowrap}
+.rioschip small i{font-style:normal;color:#ffb3a8;font-weight:600}
+.rnota{grid-column:1/-1;margin:0;font-size:13px;color:var(--muted);border-left:3px solid var(--orange);padding:2px 0 2px 10px}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:start}
+.rleg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted);margin:2px 0 8px}
+.rleg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+#riosMap{width:100%;height:auto;display:block}
+#riosMap path{fill:var(--g0);stroke:var(--panel);stroke-width:1}
+#riosMap circle{cursor:pointer;stroke:var(--panel);stroke-width:2}
+#riosMap circle.velha{opacity:.45}
+#riosMap circle.sel{stroke:var(--fg);stroke-width:3.5}
+#riosMap text{font:700 11px var(--f-body);fill:#fff;pointer-events:none}
+.rdet{margin-top:10px;border-top:1px solid var(--line);padding-top:10px;display:grid;gap:8px}
+.rdet h3{margin:0;font:700 20px var(--f-display)}
+.rnums{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:6px}
+.rnums div{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.rnums b{display:block;font:700 18px var(--f-display);font-variant-numeric:tabular-nums}
+.rnums span{font-size:11.5px;color:var(--muted)}
+.rspark{width:100%;height:70px;display:block}
+.rtab{width:100%;border-collapse:collapse;font-size:13.5px}
+.rtab th{font:600 11.5px var(--f-display);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);text-align:right;padding:6px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.rtab th:first-child,.rtab td:first-child{text-align:left}
+.rtab td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;vertical-align:top}
+.rtab td small{display:block;color:var(--muted);font-size:11.5px}
+.rtab tr.rg td{background:var(--panel2);font:700 14px var(--f-display);letter-spacing:.04em;text-align:left;padding:6px}
+.rtab tr.rl{cursor:pointer}
+.rtab tr.rl:hover td{background:var(--panel2)}
+.rtab tr.rl.sel td{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.rtab tr.rl.velha td{color:var(--muted)}
+.rtab .up{color:var(--sobe);font-weight:600}.rtab .dn{color:var(--desce);font-weight:600}
+.rtend{display:inline-flex;align-items:center;gap:4px;font:600 12px var(--f-display);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.rtend.sobe{color:var(--sobe)}.rtend.desce{color:var(--desce)}.rtend.estavel{color:var(--est)}
+.rcota{display:inline-block;font:700 11px var(--f-display);letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:4px;color:#fff;background:var(--sobe)}
+.rcota.al{background:#e08a00}
+@media (max-width:1100px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.rioschip{order:3;margin-left:0;width:100%;justify-content:center;padding:5px 10px}.rioschip svg{width:16px;height:16px}.rioschip span{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.rtab .c12{display:none}.rtab{font-size:13px}}
 /* ---- Calendário: filtro por município ---- */
 .calctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;max-width:100%}
 .calmun.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
@@ -493,6 +580,10 @@ button.cd.nvd small{font-weight:700}
         <p>Impactos por município segundo a Matriz ICR · SEDEC-RJ</p>
       </div>
     </div>
+    <button type="button" class="rioschip" id="riosBtn" hidden aria-label="Rios agora: nível dos rios nas estações da ANA">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 8c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0"/><path d="M2 13c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0"/><path d="M2 18c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0"/></svg>
+      <span><b>Rios agora</b><small id="riosResumo"></small></span>
+    </button>
     <div class="nr" id="nrBox" aria-label="Nível de Resposta">
       <div class="now"><small>Nível de Resposta</small><b id="nrNow">NR</b></div>
       <div class="nrsteps" id="nrsteps"></div>
@@ -681,6 +772,28 @@ button.cd.nvd small{font-weight:700}
     <p class="foot" style="text-align:left;margin:0">A cor do dia é o Nível de Resposta em vigor. No dia em que o nível muda, vale o mais alto do dia, e a seta indica a mudança (↑ elevação, ↓ regressão). Passe o mouse ou toque no dia para ver os detalhes.</p>
   </div>
 
+  <div id="vwEdit" class="axr-wrap pub-hide" hidden></div>
+
+  <div id="vwRios" class="axr-wrap" hidden>
+    <section class="panel icr-bar calhead nrhead">
+      <div><h2 style="font-size:22px">Rios agora</h2><span class="lbl" id="riosSub"></span></div>
+      <button type="button" class="xbtn" id="riosVoltar">‹ Voltar ao painel</button>
+      <p class="rnota" id="riosNota">As cotas de alerta e de inundação ainda não foram cadastradas: por enquanto o painel mostra a variação do nível e a tendência. A ANA publica as leituras com algumas horas de atraso, por isso cada estação traz o horário da própria leitura.</p>
+    </section>
+    <div class="rgrid">
+      <section class="panel">
+        <div class="panel-h"><h2>Estações no mapa</h2></div>
+        <div class="rleg"><span><i style="background:var(--sobe)"></i>Subindo</span><span><i style="background:var(--est)"></i>Estável</span><span><i style="background:var(--desce)"></i>Descendo</span><span><i style="background:var(--est);opacity:.45"></i>Leitura com mais de 6 h</span></div>
+        <svg id="riosMap" role="img" aria-label="Mapa das estações fluviométricas com a tendência do nível"></svg>
+        <div class="rdet" id="riosDet"></div>
+      </section>
+      <section class="panel" style="overflow-x:auto">
+        <table class="rtab" id="riosTab"></table>
+      </section>
+    </div>
+    <p class="foot" style="text-align:left;margin:0">Fonte: ANA · Hidrotelemetria (telemetriaws1.ana.gov.br), consultada automaticamente a cada 30 minutos. Nível em centímetros na régua de cada estação; vazão em m³/s. Tendência: comparação com a leitura de 2 horas antes (variação de 5 cm ou mais).</p>
+  </div>
+
   <div id="vwProd" class="axr-wrap" hidden>
     <section class="panel icr-bar">
       <div><h2 style="font-size:22px">Sites, painéis e dashboards</h2><span class="lbl">14 produtos · abrem em nova aba</span></div>
@@ -703,7 +816,8 @@ button.cd.nvd small{font-weight:700}
       <div class="panel-h" style="margin:0"><h2>Registrar ocorrência</h2><span class="lbl">Google Forms + Google Sheets</span></div>
       <p style="margin:0">Cada ocorrência é registrada no formulário e cai na aba <b>Registros</b> da planilha. O painel lê a planilha a cada minuto e recalcula o grau e o ranking.</p>
       <div class="links">
-        <a class="primary" id="lnkForm" href="#" target="_blank" rel="noopener">Abrir formulário</a>
+        <a class="primary" id="lnkNovo" href="#" data-edit="">Novo registro</a>
+        <a class="sec" id="lnkForm" href="#" target="_blank" rel="noopener">Abrir formulário do Google</a>
         <a class="sec" id="lnkSheet" href="#" target="_blank" rel="noopener">Abrir planilha</a>
       </div>
       <p class="msg err" id="formMissing" hidden>O link do formulário ainda não foi configurado neste painel. Enquanto isso, registre direto na aba Registros da planilha.</p>
@@ -1271,8 +1385,7 @@ function linkAtualizar(mun){
   return base+(base.includes("?")?"&":"?")+P.toString();
 }
 function botaoAtualizar(mun,novo){
-  const u=linkAtualizar(mun);if(!u)return "";
-  return `<a class="upd pub-hide" href="${esc(u)}" target="_blank" rel="noopener">${novo?"Registrar este município":"Atualizar este município"} ›</a>`;
+  return `<button type="button" class="upd pub-hide" data-edit="${esc(mun)}">${novo?"Registrar este município":"Atualizar este município"} ›</button>`;
 }
 let AXR_OPEN=null,AXR_HL=null;
 function renderAxr(){
@@ -1370,6 +1483,14 @@ function renderIcr(){
 }
 function abrirAxr(c){AXR_HL=c;showTab("axr");setAxrView("op");const el=document.getElementById("axr-c"+c);if(el)el.scrollIntoView({behavior:"smooth",block:"center"})}
 function goDetail(m){SEL=m;render();document.getElementById("detail").scrollIntoView({behavior:"smooth",block:"start"})}
+// Itens de um critério: o "detalhe" do formulário vale para o critério todo, então aparece uma vez só
+function listaCrit(rows){
+  const ds=[...new Set(rows.map(r=>String(r.d||"").trim()).filter(Boolean))];
+  if(ds.length<=1)return `<ul>${rows.map(r=>`<li>${r.q>1?r.q+" × ":""}${esc(r.tl)}</li>`).join("")}</ul>${ds.length?`<p class="cdet pub-hide">${linkify(ds[0])}</p>`:""}`;
+  const vistos=new Set();
+  return `<ul>${rows.map(r=>{const d=String(r.d||"").trim(),novo=d&&!vistos.has(d);if(d)vistos.add(d);
+    return `<li>${r.q>1?r.q+" × ":""}${esc(r.tl)}${novo?` <span class="pub-hide">· ${linkify(d)}</span>`:""}</li>`}).join("")}</ul>`;
+}
 function renderDetail(){
   const el=document.getElementById("detail");const o=DATA.find(x=>x.mun===SEL);
   if(!o){el.innerHTML=`<div class="dhead"><div><span class="lbl">REDEC ${(RED[SEL]||REDEC[SEL])||"não informada"}${histMunHTML(SEL)}</span><h3>${esc(SEL)}</h3></div><div class="dmeta"><span class="chip none">Sem registro</span>${botaoAtualizar(SEL,true)}</div></div><p style="color:var(--muted);margin:0">Nenhuma ocorrência confirmada para este município. Clique em um município do mapa ou do ranking.</p>`;return}
@@ -1386,7 +1507,7 @@ function renderDetail(){
     <div class="crits">${CRITS.map((cr,j)=>{const rows=o.rows[j];return `<div class="crit ${o.lv[j]?"":"off"}">
       <div class="ct"><span>${cr.n}</span><span class="mono" style="font-size:13px">${o.lv[j]?"peso "+o.lv[j]:"—"}</span></div>
       <div class="lvbar">${[1,2,3].map(n=>`<i class="${o.lv[j]>=n?"on"+o.lv[j]:""}"></i>`).join("")}</div>
-      ${rows.length?`<ul>${rows.map(r=>`<li>${r.q>1?r.q+" × ":""}${esc(r.tl)}${r.d?` <span class="pub-hide">· ${linkify(r.d)}</span>`:""}</li>`).join("")}</ul>`:""}</div>`}).join("")}</div>
+      ${rows.length?listaCrit(rows):""}</div>`}).join("")}</div>
     <div class="axr"><span class="lbl">Matriz AxR · atividades ligadas</span>${CRITS.map((c,j)=>o.lv[j]?`<button type="button" data-axr="${j}" title="Abrir este critério na Matriz AxR">${c.axr}</button>`:"").join("")}</div>`;
   el.querySelectorAll("button[data-axr]").forEach(b=>b.onclick=()=>abrirAxr(+b.dataset.axr));
 }
@@ -1708,11 +1829,11 @@ function abrirDia(k){const s=CAL_S[k];if(!s)return;esconderCalTip();
 function setPressed(on,off){on.setAttribute("aria-pressed","true");off.setAttribute("aria-pressed","false")}
 const vg=document.getElementById("vGestor"),vp=document.getElementById("vPublico");
 vg.onclick=()=>{PUBLIC=false;setPressed(vg,vp);render()};
-vp.onclick=()=>{PUBLIC=true;setPressed(vp,vg);if(!document.getElementById("vwForm").hidden||!document.getElementById("vwProd").hidden)showTab("painel");render()};
+vp.onclick=()=>{PUBLIC=true;setPressed(vp,vg);if(!document.getElementById("vwForm").hidden||!document.getElementById("vwProd").hidden||!document.getElementById("vwEdit").hidden)showTab("painel");render()};
 document.getElementById("btnAtual").onclick=()=>lerPlanilha(true);
 const tPr=document.getElementById("tProd"),tP=document.getElementById("tPainel"),tF=document.getElementById("tForm"),tA=document.getElementById("tAxr"),tI=document.getElementById("tIcr"),tC=document.getElementById("tCal");
 function showTab(t){document.getElementById("vwPainel").style.display=t==="painel"?"grid":"none";document.getElementById("vwForm").hidden=t!=="form";
-  document.getElementById("vwAxr").hidden=t!=="axr";document.getElementById("vwIcr").hidden=t!=="icr";document.getElementById("vwCal").hidden=t!=="cal";document.getElementById("vwProd").hidden=t!=="prod";document.getElementById("vwNR").hidden=t!=="nrcal";tPr.setAttribute("aria-pressed",t==="prod");esconderCalTip();
+  document.getElementById("vwAxr").hidden=t!=="axr";document.getElementById("vwIcr").hidden=t!=="icr";document.getElementById("vwCal").hidden=t!=="cal";document.getElementById("vwProd").hidden=t!=="prod";document.getElementById("vwNR").hidden=t!=="nrcal";document.getElementById("vwRios").hidden=t!=="rios";document.getElementById("vwEdit").hidden=t!=="edit"||PUBLIC;tPr.setAttribute("aria-pressed",t==="prod");esconderCalTip();
   tC.setAttribute("aria-selected",t==="cal");
   tP.setAttribute("aria-selected",t==="painel");tF.setAttribute("aria-selected",t==="form");tA.setAttribute("aria-selected",t==="axr");tI.setAttribute("aria-selected",t==="icr")}
 tP.onclick=()=>showTab("painel");
@@ -1728,6 +1849,211 @@ document.getElementById("axrSo").onchange=()=>setAxrView(AXR_VIEW);
 document.getElementById("axrV1").onclick=()=>setAxrView("op");
 document.getElementById("axrV2").onclick=()=>setAxrView("cl");
 render();
+
+
+// ================= Editor de município =================
+// Abre direto nos critérios, com o que já está registrado marcado. Envia ao mesmo Google Form
+// (a planilha e o script continuam iguais). Itens desmarcados seguem no campo "Itens removidos".
+const T_REMOVER="Itens removidos (uso do painel)";
+const tiposForm=c=>CRITS[c].t.filter(([t])=>!OCULTOS.has(t));
+const rotForm=(c,t)=>{const x=CRITS[c].t.find(y=>y[0]===t);return t+" (peso "+(x?x[1]:1)+")"};
+let ED=null;
+function estadoMun(ev,mun){
+  const st={},det={},fontes=new Set();
+  ALL.filter(r=>r.ev===ev&&r.mun===mun&&r.ok&&r.c>=0).sort((a,b)=>dhKey(a.dh)-dhKey(b.dh)||(a.ord||0)-(b.ord||0)).forEach(r=>{
+    const tl=r.tl||((CRITS[r.c]&&CRITS[r.c].t[r.t])||[""])[0];if(!tl)return;
+    st[r.c+"|"+tl]={c:r.c,t:tl,q:r.q};
+    const d=String(r.d||"").trim();if(d&&!/^Peso de calibra/.test(d))det[r.c]=d;
+    String(r.fonte||"").split(/\s*,\s*/).filter(Boolean).forEach(f=>fontes.add(f));
+  });
+  return {st,det,fontes:[...fontes]};
+}
+function abrirEditor(mun,ev){
+  ev=ev||EV;const e=estadoMun(ev,mun);
+  ED={mun:mun||"",ev,novo:!Object.keys(e.st).length,antes:e.st,detAntes:e.det,fontes:e.fontes,msg:null};
+  showTab("edit");renderEditor();scrollTo({top:0,behavior:"smooth"});
+}
+function edDataISO(ev){const m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(ev||"");return m?`${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`:""}
+function renderEditor(){
+  const el=document.getElementById("vwEdit");if(!ED){el.innerHTML="";return}
+  const munis=[...new Set(MUNIS.map(m=>m.n))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+  const outrasF=ED.fontes.filter(f=>!FONTES_FORM.includes(f));
+  el.innerHTML=`<div class="edbar"><div><small>${ED.novo?"Novo registro":"Editando o registro de"}</small><b id="edTit">${esc(ED.mun||"Escolha o município")}</b><span class="ev" id="edEv">evento de ${esc(ED.ev)}</span></div>
+      <div class="acts"><button type="button" class="canc" id="edCanc">Cancelar</button><button type="button" class="env" id="edEnv">Enviar</button></div></div>
+    <section class="panel" style="display:grid;gap:12px">
+      <div class="edid">
+        <label>Data do evento<input type="date" id="edData" value="${edDataISO(ED.ev)}"></label>
+        <label>Município<select id="edMun"><option value="">Escolha…</option>${munis.map(n=>`<option${n===ED.mun?" selected":""}>${esc(n)}</option>`).join("")}</select></label>
+        <div><span class="lbl">Fonte</span><div class="edfo">${FONTES_FORM.map(f=>`<label><input type="checkbox" class="edF" value="${esc(f)}"${ED.fontes.includes(f)?" checked":""}> ${esc(f)}</label>`).join("")}
+          <label>Outra: <input type="text" id="edFo" value="${esc(outrasF.join(", "))}" size="18"></label></div></div>
+      </div>
+      <p class="lbl" style="margin:0">Marque o que ocorreu e informe o total acumulado (sem quantidade conta 1). Desmarque o que não vale mais. O detalhe vale para o critério inteiro.</p>
+    </section>
+    <div class="edcrits" id="edCrits"></div>
+    <section class="panel edres" id="edRes"></section>`;
+  desenharCrits();
+  const at=()=>{const d=document.getElementById("edData").value,m=document.getElementById("edMun").value;
+    const ev=d?d.split("-").reverse().join("/"):ED.ev;
+    if(ev!==ED.ev||m!==ED.mun){const e=estadoMun(ev,m);ED.ev=ev;ED.mun=m;ED.antes=e.st;ED.detAntes=e.det;ED.novo=!Object.keys(e.st).length;
+      document.getElementById("edTit").textContent=m||"Escolha o município";document.getElementById("edEv").textContent="evento de "+ev;
+      document.querySelector(".edbar small").textContent=ED.novo?"Novo registro":"Editando o registro de";desenharCrits()}};
+  document.getElementById("edData").onchange=at;document.getElementById("edMun").onchange=at;
+  document.getElementById("edCanc").onclick=()=>{ED=null;showTab("painel")};
+  document.getElementById("edEnv").onclick=enviarEditor;
+}
+function desenharCrits(){
+  const box=document.getElementById("edCrits");
+  box.innerHTML=CRITS.map((cr,c)=>{
+    const tipos=tiposForm(c).map(([t,w])=>[t,w]);
+    Object.values(ED.antes).filter(x=>x.c===c&&!tipos.some(([t])=>t===x.t)).forEach(x=>tipos.push([x.t,(CRITS[c].t.find(y=>y[0]===x.t)||[0,1])[1],1]));
+    return `<div class="edc" data-c="${c}"><h3>${c+1}. ${esc(cr.n)}<span></span></h3>${tipos.map(([t,w,antigo])=>{const a=ED.antes[c+"|"+t],so=SO_MARCAR.has(t)||antigo;
+      return `<label class="edt" data-t="${esc(t)}"><input type="checkbox"${a?" checked":""}><span><span class="t">${esc(t)}</span> <span class="w">peso ${w}${antigo?" · registro antigo":""}</span><span class="tag"></span></span>${so?"<span></span>":`<input type="number" min="0" step="1" inputmode="numeric" placeholder="qtd" value="${a&&a.q!=null?a.q:""}"${a?"":" disabled"} aria-label="Quantidade de ${esc(t)}">`}</label>`}).join("")}
+      <textarea placeholder="Detalhe do critério (opcional): local, via, famílias…" aria-label="Detalhe de ${esc(cr.n)}">${esc(ED.detAntes[c]||"")}</textarea></div>`}).join("");
+  box.querySelectorAll(".edt").forEach(l=>{const cb=l.querySelector("input[type=checkbox]"),q=l.querySelector("input[type=number]");
+    cb.onchange=()=>{if(q){q.disabled=!cb.checked;if(cb.checked&&!q.value)q.focus()}resumoEditor()};if(q)q.oninput=resumoEditor});
+  box.querySelectorAll("textarea").forEach(t=>t.oninput=resumoEditor);
+  resumoEditor();
+}
+function coletarEditor(){
+  const add=[],mud=[],rem=[],det=[],limpa=[];
+  document.querySelectorAll("#edCrits .edc").forEach(box=>{const c=+box.dataset.c;let n=0;
+    box.querySelectorAll(".edt").forEach(l=>{const t=l.dataset.t,cb=l.querySelector("input[type=checkbox]"),qi=l.querySelector("input[type=number]");
+      const a=ED.antes[c+"|"+t],q=qi&&qi.value!==""?Math.max(0,parseInt(qi.value,10)||0):null;let k="";
+      if(cb.checked){n++;
+        if(q===0){if(a){rem.push({c,t});k="rem"}}
+        else if(!a){add.push({c,t,q});k="add"}
+        else if(q!=null&&q!==a.q){mud.push({c,t,q});k="mud"}}
+      else if(a){rem.push({c,t});k="rem"}
+      l.className="edt"+(k?" "+k:"");l.querySelector(".tag").textContent={add:"novo",mud:"alterado",rem:"será retirado"}[k]||""});
+    const ta=box.querySelector("textarea"),dv=ta.value.trim(),da=(ED.detAntes[c]||"").trim();
+    if(dv!==da){if(dv)det.push({c,d:dv});else limpa.push({c})}
+    ta.classList.toggle("mud",dv!==da);
+    box.classList.toggle("tem",n>0);box.querySelector("h3 span").textContent=n?n+(n>1?" itens":" item"):"";});
+  return {add,mud,rem,det,limpa};
+}
+function resumoEditor(){
+  const r=coletarEditor(),el=document.getElementById("edRes"),n=r.add.length+r.mud.length+r.rem.length+r.det.length+r.limpa.length;
+  const N=c=>CRITS[c].n;
+  const li=[...r.add.map(x=>`<li>+ ${esc(x.t)}${x.q!=null?" ("+x.q+")":""}</li>`),...r.mud.map(x=>`<li>✎ ${esc(x.t)}: ${ED.antes[x.c+"|"+x.t].q} → ${x.q}</li>`),
+    ...r.rem.map(x=>`<li>− ${esc(x.t)}</li>`),...r.det.map(x=>`<li>✎ detalhe de ${esc(N(x.c))}</li>`),...r.limpa.map(x=>`<li>− detalhe de ${esc(N(x.c))}</li>`)];
+  el.innerHTML=(ED.msg?`<div class="edmsg ${ED.msg[0]}">${ED.msg[1]}</div>`:"")+(n?`<b>${n} ${n>1?"alterações":"alteração"} para enviar</b><ul>${li.join("")}</ul>`:`<span class="lbl">Nenhuma alteração ainda</span>`);
+  const b=document.getElementById("edEnv");if(b)b.disabled=!n||!ED.mun;
+  return r;
+}
+async function enviarEditor(){
+  const r=resumoEditor();if(!ED.mun)return;
+  const base=/^https?:/.test(FM["__endereco__"]||"")?FM["__endereco__"]:FORM_PUB;
+  const url=base.replace(/\/viewform.*$/,"/formResponse");
+  const id=t=>FM[t];
+  if(!id("Município")||!id("Data do evento")){ED.msg=["err","O painel ainda não leu os códigos do formulário na planilha. Clique em Atualizar e tente de novo."];resumoEditor();return}
+  const P=new URLSearchParams(),put=(t,v)=>{const k=id(t);if(k)P.append("entry."+k,v);return !!k};
+  const [y,m,d]=document.getElementById("edData").value.split("-");
+  P.append(`entry.${id("Data do evento")}_year`,y);P.append(`entry.${id("Data do evento")}_month`,String(+m));P.append(`entry.${id("Data do evento")}_day`,String(+d));
+  put("Município",ED.mun);
+  document.querySelectorAll(".edF:checked").forEach(c=>put("Fonte",c.value));
+  const outra=document.getElementById("edFo").value.trim();if(outra&&id("Fonte")){P.append("entry."+id("Fonte"),"__other_option__");P.append("entry."+id("Fonte")+".other_option_response",outra)}
+  r.add.concat(r.mud).forEach(x=>{put(tMarcar(x.c),rotForm(x.c,x.t));if(x.q!=null)put(rotForm(x.c,x.t),String(x.q))});
+  r.det.forEach(x=>put(tDetalhe(x.c),x.d));
+  const linhas=r.rem.map(x=>CRITS[x.c].n+"|"+x.t).concat(r.limpa.map(x=>CRITS[x.c].n+"|(detalhe)"));
+  if(linhas.length&&!put(T_REMOVER,linhas.join("\n"))){
+    // sem o campo novo no formulário: retira com quantidade 0 o que tiver campo de quantidade
+    const semCampo=[];r.rem.forEach(x=>{if(!put(rotForm(x.c,x.t),"0"))semCampo.push(x.t)});
+    if(semCampo.length||r.limpa.length){ED.msg=["err",`Para desmarcar ${esc(semCampo.concat(r.limpa.map(x=>"detalhe de "+CRITS[x.c].n)).join(", "))} falta rodar "adicionarCampoRemocao" no Apps Script. O restante foi enviado.`]}
+  }
+  P.append("pageHistory","0,1");
+  const btn=document.getElementById("edEnv");btn.disabled=true;btn.textContent="Enviando…";
+  try{await fetch(url,{method:"POST",mode:"no-cors",body:P})}
+  catch(e){ED.msg=["err","Não consegui enviar (sem conexão?). Nada foi alterado. Tente de novo."];btn.textContent="Enviar";resumoEditor();return}
+  // confere na planilha se a mudança chegou
+  const esperado=JSON.stringify(Object.keys(esperadoEditor(r)).sort()),mun=ED.mun,ev=ED.ev;
+  ED.msg=["","Enviado. Conferindo na planilha…"];btn.textContent="Enviado";resumoEditor();
+  for(const s of [6,15,30,50]){await new Promise(ok=>setTimeout(ok,(s-(s===6?0:[6,15,30][[15,30,50].indexOf(s)]))*1000));
+    try{await lerPlanilha(true)}catch(e){}
+    const agora=JSON.stringify(Object.keys(estadoMun(ev,mun).st).sort());
+    if(agora===esperado){if(ED&&ED.mun===mun){const e=estadoMun(ev,mun);ED.antes=e.st;ED.detAntes=e.det;ED.novo=false;ED.msg=["ok","✓ Registro atualizado na planilha e no painel."];desenharCrits();document.getElementById("edEnv").textContent="Enviar"}return}}
+  if(ED&&ED.mun===mun){ED.msg=["err",`O envio não apareceu na planilha em 1 minuto. Confira em instantes; se não aparecer, use o <a href="${esc(linkAtualizar(mun))}" target="_blank" rel="noopener">formulário do Google</a>.`];document.getElementById("edEnv").textContent="Enviar";resumoEditor()}
+}
+function esperadoEditor(r){const st=Object.assign({},ED.antes);r.add.forEach(x=>st[x.c+"|"+x.t]=1);r.rem.forEach(x=>delete st[x.c+"|"+x.t]);return st}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-edit]");if(b){e.preventDefault();abrirEditor(b.dataset.edit)}});
+// ---- Rios agora: leituras da ANA gravadas pelo GitHub Actions no ramo dados-rios ----
+const RIOS_URL="https://raw.githubusercontent.com/marceloabelheira-cmd/PAINEL_CHUVAS_RJ_visaogeral/dados-rios/rios.json";
+let RIOS=null,RIOS_SEL=null;
+const rioProj=(lat,lon)=>[(lon+44.8894)*254.37,(-20.7632-lat)*274.25];
+const rioData=u=>u?new Date(u.replace(" ","T")+":00-03:00"):null;
+const rioIdade=e=>{const d=rioData(e.ult);return d?(Date.now()-d)/36e5:Infinity};
+const rioHora=e=>{const d=rioData(e.ult);if(!d)return "—";const p=n=>String(n).padStart(2,"0"),hoje=new Date();
+  return (d.toDateString()===hoje.toDateString()?"":`${p(d.getDate())}/${p(d.getMonth()+1)} `)+`${p(d.getHours())}:${p(d.getMinutes())}`};
+const rioHa=e=>{const h=rioIdade(e);return h===Infinity?"sem leitura":h<1?"há menos de 1 h":`há ${Math.round(h)} h`};
+const rioD=v=>v==null?"—":(v>0?"+":"")+(Math.abs(v)<10?v.toFixed(1):Math.round(v)).toString().replace(".",",")+" cm";
+const rioDc=v=>v==null?"":v>=5?"up":v<=-5?"dn":"";
+const RTEND={sobe:["▲","Subindo"],desce:["▼","Descendo"],estavel:["▬","Estável"]};
+const rioCor=e=>e.tend==="sobe"?"var(--sobe)":e.tend==="desce"?"var(--desce)":"var(--est)";
+const rioNum=(v,d=1)=>v==null?"—":Number(v).toLocaleString("pt-BR",{maximumFractionDigits:d});
+function rioCota(e){if(e.nivel==null)return "";if(e.cota_inundacao!=null&&e.nivel>=e.cota_inundacao)return `<span class="rcota">acima da inundação</span>`;
+  if(e.cota_alerta!=null&&e.nivel>=e.cota_alerta)return `<span class="rcota al">acima do alerta</span>`;return ""}
+async function lerRios(){
+  try{const r=await fetch(RIOS_URL+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error(r.status);const j=await r.json();if(j&&Array.isArray(j.estacoes))RIOS=j}catch(e){}
+  renderRiosChip();if(!document.getElementById("vwRios").hidden)renderRios();
+}
+function renderRiosChip(){
+  const b=document.getElementById("riosBtn");if(!RIOS||!RIOS.estacoes.some(e=>e.ult)){b.hidden=true;return}
+  b.hidden=false;const rec=RIOS.estacoes.filter(e=>rioIdade(e)<=6),sob=rec.filter(e=>e.tend==="sobe").length;
+  const ult=RIOS.estacoes.filter(e=>e.ult).map(e=>rioData(e.ult)).sort((a,b)=>b-a)[0];
+  const p=n=>String(n).padStart(2,"0");
+  document.getElementById("riosResumo").innerHTML=(sob?`<i>${sob} ${sob>1?"estações subindo":"estação subindo"}</i>`:"nenhuma estação subindo")+(ult?` · leitura ${p(ult.getHours())}:${p(ult.getMinutes())}`:"");
+}
+function renderRios(){
+  const tab=document.getElementById("riosTab"),svg=document.getElementById("riosMap"),det=document.getElementById("riosDet");
+  if(!RIOS){document.getElementById("riosSub").textContent="Sem dados da ANA no momento";tab.innerHTML="";svg.innerHTML="";det.innerHTML="";return}
+  const E=RIOS.estacoes,p=n=>String(n).padStart(2,"0"),g=new Date(RIOS.gerado);
+  const nRec=E.filter(e=>rioIdade(e)<=6).length,nSob=E.filter(e=>rioIdade(e)<=6&&e.tend==="sobe").length;
+  document.getElementById("riosSub").textContent=`ANA · consulta às ${p(g.getHours())}:${p(g.getMinutes())} de ${p(g.getDate())}/${p(g.getMonth()+1)} · ${E.length} estações · ${nSob} subindo`+(nRec<E.length?` · ${E.length-nRec} com leitura antiga ou sem dados`:"");
+  const temCota=E.some(e=>e.cota_alerta!=null||e.cota_inundacao!=null);document.getElementById("riosNota").hidden=temCota;
+  // ordem: Paraíba do Sul primeiro, depois os demais rios
+  const rios=[...new Set(E.map(e=>e.rio||"Outros"))].sort((a,b)=>(/para[ií]ba do sul/i.test(b)-/para[ií]ba do sul/i.test(a))||a.localeCompare(b,"pt-BR"));
+  const ordem=e=>e.ult?(e.tend==="sobe"?0:1):2;
+  tab.innerHTML=`<thead><tr><th>Estação</th><th>Nível</th><th>6 h</th><th class="c12">12 h</th><th>24 h</th><th>Tendência</th><th>Leitura</th></tr></thead><tbody>`+
+    rios.map(r=>{const L=E.filter(e=>(e.rio||"Outros")===r).sort((a,b)=>ordem(a)-ordem(b)||(a.lat??0)-(b.lat??0));const s=L.filter(e=>rioIdade(e)<=6&&e.tend==="sobe").length;
+      return `<tr class="rg"><td colspan="7">${esc(r)}${s?` · <span style="color:var(--sobe)">${s} subindo</span>`:""}</td></tr>`+L.map(e=>{const v=rioIdade(e)>6,t=RTEND[e.tend];
+        return `<tr class="rl${v?" velha":""}${e.cod===RIOS_SEL?" sel":""}" data-cod="${esc(e.cod)}" tabindex="0"><td><b>${esc(e.nome||e.cod)}</b><small>${esc([e.mun,e.uf].filter(Boolean).join(" · "))}</small></td>
+          <td>${e.nivel==null?"—":rioNum(e.nivel)+" cm"}${rioCota(e)?`<small>${rioCota(e)}</small>`:e.vazao!=null?`<small>${rioNum(e.vazao,1)} m³/s</small>`:""}</td>
+          <td class="${rioDc(e.d6)}">${rioD(e.d6)}</td><td class="c12 ${rioDc(e.d12)}">${rioD(e.d12)}</td><td class="${rioDc(e.d24)}">${rioD(e.d24)}</td>
+          <td>${t&&!v?`<span class="rtend ${e.tend}">${t[0]} ${t[1]}</span>`:t?`<span class="rtend">${t[1]}</span>`:"—"}</td>
+          <td>${rioHora(e)}<small>${rioHa(e)}</small></td></tr>`}).join("")}).join("")+`</tbody>`;
+  tab.querySelectorAll("tr.rl").forEach(tr=>{tr.onclick=()=>selRio(tr.dataset.cod);tr.onkeydown=ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();selRio(tr.dataset.cod)}}});
+  // mapa: municípios do RJ + estações (inclusive as de MG e ES próximas à divisa)
+  const pts=E.filter(e=>e.lat!=null&&e.lon!=null).map(e=>({e,xy:rioProj(e.lat,e.lon)}));
+  const x0=Math.min(0,...pts.map(q=>q.xy[0]))-24,y0=Math.min(0,...pts.map(q=>q.xy[1]))-24,x1=Math.max(1000,...pts.map(q=>q.xy[0]))+24,y1=Math.max(715,...pts.map(q=>q.xy[1]))+24;
+  svg.setAttribute("viewBox",`${x0} ${y0} ${x1-x0} ${y1-y0}`);
+  svg.innerHTML=MUNIS.map(m=>`<path d="${m.d}"><title>${esc(m.n)}</title></path>`).join("")+
+    pts.sort((a,b)=>(a.e.tend==="sobe")-(b.e.tend==="sobe")).map(({e,xy})=>{const v=rioIdade(e)>6,t=RTEND[e.tend];
+      return `<circle cx="${xy[0].toFixed(1)}" cy="${xy[1].toFixed(1)}" r="11" fill="${e.ult?rioCor(e):"var(--panel)"}" ${e.ult?"":'stroke="var(--est)" stroke-dasharray="3 2"'} class="${v?"velha":""}${e.cod===RIOS_SEL?" sel":""}" data-cod="${esc(e.cod)}"><title>${esc(e.nome)} · ${esc(e.rio)}\n${e.nivel==null?"sem leitura":rioNum(e.nivel)+" cm · 6 h: "+rioD(e.d6)+" · "+rioHora(e)}</title></circle>`+
+        (t&&e.ult?`<text x="${xy[0].toFixed(1)}" y="${(xy[1]+4).toFixed(1)}" text-anchor="middle">${t[0]}</text>`:"")}).join("");
+  svg.querySelectorAll("circle").forEach(c=>c.onclick=()=>{selRio(c.dataset.cod);const tr=tab.querySelector(`tr[data-cod="${c.dataset.cod}"]`);if(tr)tr.scrollIntoView({block:"nearest",behavior:"smooth"})});
+  renderRioDet();
+}
+function selRio(cod){RIOS_SEL=cod;document.querySelectorAll("#riosTab tr.rl").forEach(tr=>tr.classList.toggle("sel",tr.dataset.cod===cod));
+  document.querySelectorAll("#riosMap circle").forEach(c=>c.classList.toggle("sel",c.dataset.cod===cod));renderRioDet()}
+function renderRioDet(){
+  const det=document.getElementById("riosDet"),e=RIOS&&RIOS.estacoes.find(x=>x.cod===RIOS_SEL);
+  if(!e){det.innerHTML=`<span class="lbl">Clique numa estação, no mapa ou na lista, para ver as últimas 24 horas</span>`;return}
+  const S=(e.serie||[]),V=S.filter(v=>v!=null);let spark="";
+  if(V.length>1){const mn=Math.min(...V),mx=Math.max(...V),rg=Math.max(mx-mn,1),W=400,H=64;
+    const pt=S.map((v,i)=>v==null?null:[(i/(S.length-1))*W,H-4-((v-mn)/rg)*(H-8)]);let d="",on=false;
+    pt.forEach(q=>{if(!q){on=false;return}d+=(on?"L":"M")+q[0].toFixed(1)+","+q[1].toFixed(1);on=true});
+    spark=`<svg class="rspark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Nível nas últimas 24 horas, de ${rioNum(mn)} a ${rioNum(mx)} cm"><path d="${d}" fill="none" stroke="${rioCor(e)}" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>
+      <span class="lbl">Últimas 24 h · mínimo ${rioNum(mn)} cm · máximo ${rioNum(mx)} cm</span>`}
+  const t=RTEND[e.tend];
+  det.innerHTML=`<div><span class="lbl">${esc(e.rio||"")} · código ${esc(e.cod)}</span><h3>${esc(e.nome||e.cod)} <small style="font:500 14px var(--f-body);color:var(--muted)">${esc([e.mun,e.uf].filter(Boolean).join(" · "))}</small></h3></div>
+    <div class="rnums"><div><b>${e.nivel==null?"—":rioNum(e.nivel)}</b><span>nível (cm)</span></div><div><b>${rioNum(e.vazao)}</b><span>vazão (m³/s)</span></div>
+      <div><b>${rioD(e.d6)}</b><span>em 6 h</span></div><div><b>${rioD(e.d12)}</b><span>em 12 h</span></div><div><b>${rioD(e.d24)}</b><span>em 24 h</span></div>
+      <div><b>${t?t[0]+" "+t[1]:"—"}</b><span>tendência</span></div>${e.chuva24!=null?`<div><b>${rioNum(e.chuva24)}</b><span>chuva 24 h (mm)</span></div>`:""}
+      ${e.cota_alerta!=null?`<div><b>${rioNum(e.cota_alerta)}</b><span>cota de alerta</span></div>`:""}${e.cota_inundacao!=null?`<div><b>${rioNum(e.cota_inundacao)}</b><span>cota de inundação</span></div>`:""}</div>
+    ${spark}<span class="lbl">Última leitura: ${rioHora(e)} (${rioHa(e)})</span>`;
+}
+document.getElementById("riosBtn").onclick=()=>{showTab("rios");renderRios();scrollTo({top:0,behavior:"smooth"})};
+document.getElementById("riosVoltar").onclick=()=>showTab("painel");
+lerRios();setInterval(()=>{if(!document.hidden)lerRios()},5*60000);
 lerPlanilha(false);
 setInterval(()=>{if(!document.hidden)lerPlanilha(false)},60000);
 </script>

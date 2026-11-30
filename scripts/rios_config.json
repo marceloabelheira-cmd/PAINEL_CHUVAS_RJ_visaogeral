@@ -1,0 +1,15 @@
+{
+  "_leia": "Configuração da camada Rios agora. Sub-bacias da ANA: 58 = Paraíba do Sul (inclui Paraibuna, Preto, Pomba e Muriaé); 57 = inclui o Itabapoana. Dentro do RJ entram todos os rios dessas sub-bacias; fora do RJ (MG/ES/SP), só os rios da lista rios_fora_rj. Cotas: preencha alerta e inundação (em cm, na mesma régua do nível da ANA) quando tiver.",
+  "subbacias": [58, 57],
+  "bbox": {"lat_min": -23.45, "lat_max": -20.35, "lon_min": -45.25, "lon_max": -40.85},
+  "todos_rios_no_rj": true,
+  "rios_fora_rj": ["PARAIBA DO SUL", "PARAIBUNA", "PRETO", "MURIAE", "POMBA", "ITABAPOANA", "CARANGOLA", "GLORIA"],
+  "incluir_codigos": ["58380001"],
+  "excluir_codigos": [],
+  "max_estacoes": 90,
+  "catalogo_dias": 7,
+  "tendencia_cm": 5,
+  "cotas": {
+    "58380001": {"alerta": null, "inundacao": null}
+  }
+}
