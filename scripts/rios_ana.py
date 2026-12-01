@@ -118,9 +118,23 @@ def montar_catalogo():
                 }
     for cod in forcar:  # código pedido mas fora do inventário: entra sem coordenadas
         achadas.setdefault(cod, {"cod": cod, "nome": "", "rio": "", "mun": "", "uf": "", "lat": None, "lon": None})
-    est = sorted(achadas.values(), key=lambda e: (e["rio"], e["cod"]))[: CFG.get("max_estacoes", 90)]
+    ignorar = [norm(x) for x in CFG.get("ignorar_rios_comecando_com", [])]
+    est = [e for e in achadas.values() if e["cod"] in forcar or not any(norm(e["rio"]).startswith(x) for x in ignorar)]
+
+    def prioridade(e):  # primeiro os pedidos, depois os rios principais, depois os demais
+        if e["cod"] in forcar:
+            return 0
+        return 1 if any(r in norm(e["rio"]) for r in rios_fora) else 2
+    est = sorted(est, key=lambda e: (prioridade(e), e["rio"], e["cod"]))[: CFG.get("max_estacoes", 160)]
     log(f"Catálogo: {len(est)} estações selecionadas")
     return est
+
+
+def assinatura():
+    """Muda quando a configuração que escolhe as estações muda: aí o catálogo é refeito na hora."""
+    chaves = ["subbacias", "bbox", "todos_rios_no_rj", "rios_fora_rj", "incluir_codigos", "excluir_codigos",
+              "max_estacoes", "ignorar_rios_comecando_com"]
+    return json.dumps({k: CFG.get(k) for k in chaves}, sort_keys=True, ensure_ascii=False)
 
 
 def catalogo(pasta):
@@ -130,14 +144,14 @@ def catalogo(pasta):
         try:
             antigo = json.load(open(arq, encoding="utf-8"))
             idade = datetime.now(TZ) - datetime.fromisoformat(antigo["gerado"])
-            if antigo.get("estacoes") and idade < timedelta(days=CFG.get("catalogo_dias", 7)):
+            if antigo.get("estacoes") and antigo.get("config") == assinatura() and idade < timedelta(days=CFG.get("catalogo_dias", 7)):
                 return antigo["estacoes"]
         except Exception:
             antigo = None
     est = montar_catalogo()
     if not est and antigo:  # inventário fora do ar: segue com o catálogo anterior
         return antigo["estacoes"]
-    json.dump({"gerado": datetime.now(TZ).isoformat(timespec="minutes"), "estacoes": est},
+    json.dump({"gerado": datetime.now(TZ).isoformat(timespec="minutes"), "config": assinatura(), "estacoes": est},
               open(arq, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return est
 
