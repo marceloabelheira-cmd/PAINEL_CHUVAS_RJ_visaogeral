@@ -2005,7 +2005,7 @@ function renderRiosChip(){
 function renderRios(){
   const tab=document.getElementById("riosTab"),svg=document.getElementById("riosMap"),det=document.getElementById("riosDet");
   if(!RIOS){document.getElementById("riosSub").textContent="Sem dados da ANA no momento";tab.innerHTML="";svg.innerHTML="";det.innerHTML="";return}
-  const E=RIOS.estacoes,p=n=>String(n).padStart(2,"0"),g=new Date(RIOS.gerado);
+  const TODAS=RIOS.estacoes,E=TODAS.filter(e=>e.ult),SEM=TODAS.filter(e=>!e.ult),p=n=>String(n).padStart(2,"0"),g=new Date(RIOS.gerado);
   const nRec=E.filter(e=>rioIdade(e)<=6).length,nSob=E.filter(e=>rioIdade(e)<=6&&e.tend==="sobe").length;
   document.getElementById("riosSub").textContent=`ANA · consulta às ${p(g.getHours())}:${p(g.getMinutes())} de ${p(g.getDate())}/${p(g.getMonth()+1)} · ${E.length} estações · ${nSob} subindo`+(nRec<E.length?` · ${E.length-nRec} com leitura antiga ou sem dados`:"");
   const temCota=E.some(e=>e.cota_alerta!=null||e.cota_inundacao!=null);document.getElementById("riosNota").hidden=temCota;
@@ -2019,7 +2019,8 @@ function renderRios(){
           <td>${e.nivel==null?"—":rioNum(e.nivel)+" cm"}${rioCota(e)?`<small>${rioCota(e)}</small>`:e.vazao!=null?`<small>${rioNum(e.vazao,1)} m³/s</small>`:""}</td>
           <td class="${rioDc(e.d6)}">${rioD(e.d6)}</td><td class="c12 ${rioDc(e.d12)}">${rioD(e.d12)}</td><td class="${rioDc(e.d24)}">${rioD(e.d24)}</td>
           <td>${t&&!v?`<span class="rtend ${e.tend}">${t[0]} ${t[1]}</span>`:t?`<span class="rtend">${t[1]}</span>`:"—"}</td>
-          <td>${rioHora(e)}<small>${rioHa(e)}</small></td></tr>`}).join("")}).join("")+`</tbody>`;
+          <td>${rioHora(e)}<small>${rioHa(e)}</small></td></tr>`}).join("")}).join("")+
+    (SEM.length?`<tr class="rg"><td colspan="7" style="font:500 13px var(--f-body);color:var(--muted)">Sem leitura nos últimos 2 dias (${SEM.length}): ${esc(SEM.map(e=>e.nome+(e.rio?" ("+e.rio+")":"")).join(" · "))}</td></tr>`:"")+`</tbody>`;
   tab.querySelectorAll("tr.rl").forEach(tr=>{tr.onclick=()=>selRio(tr.dataset.cod);tr.onkeydown=ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();selRio(tr.dataset.cod)}}});
   // mapa: municípios do RJ + estações (inclusive as de MG e ES próximas à divisa)
   const pts=E.filter(e=>e.lat!=null&&e.lon!=null).map(e=>({e,xy:rioProj(e.lat,e.lon)}));
