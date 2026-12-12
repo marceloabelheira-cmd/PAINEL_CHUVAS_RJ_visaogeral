@@ -189,6 +189,22 @@ button.kpi[aria-expanded="true"]{box-shadow:inset 0 -3px 0 var(--orange)}
 .axr{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 /* Matriz AxR */
 .axr-wrap{display:grid;gap:12px}
+.relov{position:fixed;inset:0;z-index:200;background:rgba(5,15,30,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.relov[hidden]{display:none}
+.relbox{background:var(--panel);color:var(--fg);border-radius:12px;border-top:4px solid var(--orange);padding:18px 20px;width:min(460px,100%);display:grid;gap:12px;box-shadow:0 18px 50px rgba(0,0,0,.3)}
+.relbox h2{margin:0;font:700 22px var(--f-display)}
+.relbox p{margin:0;font-size:14px}
+.reld{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.reld label{display:grid;gap:4px;font:600 12px var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.reld input{font:500 15px var(--f-body);padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--fg)}
+.relinfo{background:var(--panel2);border-radius:6px;padding:8px 10px;font-size:13.5px!important}
+.relact{display:flex;justify-content:flex-end;gap:8px}
+.relact button{border-radius:8px;padding:8px 14px;font:700 14px var(--f-display);letter-spacing:.04em;cursor:pointer}
+.relact .canc{border:1px solid var(--line);background:var(--panel);color:var(--fg)}
+.relact .ok{border:0;background:var(--navy);color:#fff}
+.relact .ok:disabled{opacity:.45;cursor:default}
+:root[data-theme="dark"] .relact .ok{background:var(--accent);color:#0d1733}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .relact .ok{background:var(--accent);color:#0d1733}}
 .cd{position:relative}
 .cd .pn{position:absolute;top:2px;right:6px;font:800 19px/1 var(--f-display);color:inherit}
 .cal-leg .lgpn{background:none!important;border:0!important;width:auto!important;font:800 16px/1 var(--f-display);color:var(--fg);font-style:normal;margin-right:2px}
@@ -701,10 +717,21 @@ button.cd.nvd small{font-weight:700}
     </div>
     <div class="controls">
       <div class="evbox"><label class="lbl" for="evSel">Evento</label><select id="evSel"></select>
-        <button type="button" class="xbtn pub-hide" id="btnAtual" title="Ler a planilha de novo">Atualizar</button></div>
+        <button type="button" class="xbtn pub-hide" id="btnAtual" title="Ler a planilha de novo">Atualizar</button>
+        <button type="button" class="xbtn" id="btnRel" title="Gerar relatório de um dia ou de alguns dias, para salvar em PDF">Relatório (PDF)</button></div>
       <span class="edchip edit-only">Modo edição · <a href="?sair">sair</a></span>
     </div>
   </section>
+
+  <div class="relov" id="relOv" hidden>
+    <div class="relbox" role="dialog" aria-modal="true" aria-labelledby="relTit">
+      <h2 id="relTit">Gerar relatório</h2>
+      <p>Escolha um dia ou um intervalo de dias. O relatório abre numa nova aba, pronto para salvar em PDF.</p>
+      <div class="reld"><label>De<input type="date" id="relDe"></label><label>Até<input type="date" id="relAte"></label></div>
+      <p class="relinfo" id="relInfo"></p>
+      <div class="relact"><button type="button" class="canc" id="relCanc">Cancelar</button><button type="button" class="ok" id="relOk">Gerar relatório</button></div>
+    </div>
+  </div>
 
   <nav class="tabs" role="tablist">
     <button role="tab" id="tCal" aria-selected="false">Calendário Situacional</button>
@@ -1193,7 +1220,7 @@ const HIST=[
   ["01/02/2026","Piraí","g3","Chuvas Intensas","SITUAÇÃO DE EMERGÊNCIA DECRETADA PELO PREFEITO · Quedas de árvores causando danos e prejuízos",""],
   ["01/02/2026","Rio de Janeiro","g1","Chuvas Intensas","Desabamento com vítima fatal, alagamento (1), bolsões (24), quedas de árvores (17), CELL BROADCAST, 2 Sirenes Mobilizadas",""],
   ["01/02/2026","Santa Maria Madalena","g1","Chuvas Intensas","interdições na RJ 146, falta de energia, 3 deslizamentos, 2 alagamentos (inclusive afetando 9 casas)",""],
-  ["02/02/2026","Cantagalo","g3","Chuvas Intensas","SITUAÇÃO DE EMERGÊNCIA · Deslizamentos, queda de ponte, vias interditadas, danos em fábrica da VOTORANTIM (POSSÍVEL S.E.)",""],
+  ["02/02/2026","Cantagalo","g3","Chuvas Intensas","SITUAÇÃO DE EMERGÊNCIA · Deslizamentos, queda de ponte, vias interditadas, danos em fábrica da VOTORANTIM (POSSÍVEL SE)",""],
   ["02/02/2026","Itaperuna","g3","Alagamento","SITUAÇÃO DE EMERGÊNCIA DECRETADA PELO PREFEITO (em processo) · Alagamentos generalizados. Imóveis atingidos. Vias interditadas. Grande repercussão na mídia local e regional",""],
   ["02/02/2026","Santa Maria Madalena","g1","Chuvas Intensas","deslizamentos - RJ 146 (e outras vias) com pontos de interdição",""],
   ["02/02/2026","São Sebastião do Alto","g3","Chuvas Intensas","SITUAÇÃO DE EMERGÊNCIA DECRETADA PELO PREFEITO · Interdição da RJ 176 entre outros danos",""],
@@ -1415,13 +1442,13 @@ let NRL=NR_EMB.slice(),NR_KEY="",NR_PIN=false;
 const NR_HIST=[
   {dt:"01/12/2025",nr:1,base:true},
   {dt:"17/12/2025",nr:2},{dt:"18/12/2025",nr:1},
-  {dt:"15/01/2026",nr:2},{dt:"16/01/2026",nr:3,obs:"S.E. – Rio Claro"},{dt:"19/01/2026",nr:2},{dt:"21/01/2026",nr:1},
+  {dt:"15/01/2026",nr:2},{dt:"16/01/2026",nr:3,obs:"SE – Rio Claro"},{dt:"19/01/2026",nr:2},{dt:"21/01/2026",nr:1},
   {dt:"23/01/2026",nr:2},{dt:"29/01/2026",nr:1},
   {dt:"01/02/2026",nr:2},{dt:"04/02/2026",nr:3,obs:"GRAC atuando"},{dt:"13/02/2026",nr:2},{dt:"15/02/2026",nr:1},
   {dt:"21/02/2026",nr:2},{dt:"21/02/2026",nr:3},
   {dt:"03/03/2026",nr:2},{dt:"05/03/2026",nr:1}];
 // Meses com observação no lugar das cores
-const NR_NOTAS={202511:{lado:"NR 2 · ressaca",txt:"Havia NR 2 devido à S.E. de ressaca em Paraty",sub:"não relacionado às Chuvas Intensas"}};
+const NR_NOTAS={202511:{lado:"NR 2 · ressaca",txt:"Havia NR 2 devido à SE de ressaca em Paraty",sub:"não relacionado às Chuvas Intensas"}};
 // Planilha + histórico embutido (um registro embutido sai se a planilha já tiver o mesmo dia e nível)
 function nrTodos(){const dia=r=>Math.floor(dhKey(r.dt)/10000),tem=new Set(NRL.map(r=>dia(r)+"|"+(+r.nr)));
   return NR_HIST.filter(r=>!tem.has(dia(r)+"|"+r.nr)).concat(NRL)}
@@ -1994,6 +2021,112 @@ function abrirDia(k){const s=CAL_S[k];if(!s)return;esconderCalTip();
 
 function setPressed(on,off){on.setAttribute("aria-pressed","true");off.setAttribute("aria-pressed","false")}
 document.getElementById("btnAtual").onclick=()=>lerPlanilha(true);
+// ================= Relatório (PDF) =================
+const REL_G={g3:"#7030a0",g2:"#d7191c",g1:"#f39200",obs:"#9fb0c9",none:"#e2e7ef"},REL_NR=["#2e9e4f","#f2c230","#ee7d22","#c8102e","#7a3aa8"],REL_ORD={g3:3,g2:2,g1:1,obs:0};
+const isoDe=k=>`${Math.floor(k/10000)}-${String(Math.floor(k/100)%100).padStart(2,"0")}-${String(k%100).padStart(2,"0")}`;
+const kDe=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||"");return m?+m[1]*10000+ +m[2]*100+ +m[3]:0};
+function relEventos(k1,k2){return eventos().filter(e=>{const k=dkey(e);return k&&k>=k1&&k<=k2}).sort((a,b)=>dkey(a)-dkey(b))}
+function relInfo(){const k1=kDe(document.getElementById("relDe").value),k2=kDe(document.getElementById("relAte").value),el=document.getElementById("relInfo"),ok=document.getElementById("relOk");
+  if(!k1||!k2||k2<k1){el.textContent="Informe as duas datas (a final igual ou depois da inicial).";ok.disabled=true;return}
+  const evs=relEventos(k1,k2);ok.disabled=!evs.length;
+  el.textContent=evs.length?`${evs.length} ${evs.length>1?"eventos com registro":"evento com registro"} no intervalo: ${evs.join(", ")}.`:"Nenhum evento com registro nesse intervalo."}
+function abrirRel(){const k=dkey(EV)||0,ov=document.getElementById("relOv");document.getElementById("relDe").value=k?isoDe(k):"";document.getElementById("relAte").value=k?isoDe(k):"";relInfo();ov.hidden=false;document.getElementById("relDe").focus()}
+function fecharRel(){document.getElementById("relOv").hidden=true}
+function relDados(evs){
+  const keep={EV,DRILL};const out=[];
+  try{evs.forEach(ev=>{EV=ev;const L=compute(),tot=(c,ts)=>recs().filter(r=>r.ok&&r.c===c&&ts.includes(r.t)).reduce((a,r)=>a+r.q,0);
+    out.push({ev,k:dkey(ev),L:L.map(o=>({mun:o.mun,g:o.g,n:o.n,lv:o.lv.slice(),hist:o.hist,histDesc:o.histDesc,dh:o.dh||0,db:o.db||0,ob:o.hist?0:sumT(o.mun,9,[3]),
+      crits:o.rows.map((rs,c)=>rs.length?{c,tipos:[...new Map(rs.map(r=>[r.tl,r])).values()].map(r=>({t:r.tl,q:r.q,w:r.w})),ds:[...new Set(rs.map(r=>String(r.d||"").trim()).filter(d=>d&&!/^Peso de calibra/.test(d)))]}:null).filter(Boolean)})),
+      dh:tot(9,[0]),db:tot(9,[1]),ob:tot(9,[3]),links:linksDo(ev),nr:nrDia(nrSerie(),dkey(ev))})})}
+  finally{EV=keep.EV;DRILL=keep.DRILL}
+  return out}
+function gerarRelatorio(){
+  const k1=kDe(document.getElementById("relDe").value),k2=kDe(document.getElementById("relAte").value),evs=relEventos(k1,k2);if(!evs.length)return;
+  const w=window.open("","_blank");if(!w){document.getElementById("relInfo").textContent="O navegador bloqueou a nova aba. Libere pop-ups para este site e tente de novo.";return}
+  const D=relDados(evs),per=k1===k2?dataLonga(k1):`${dataLonga(k1)} a ${dataLonga(k2)}`;
+  // maior grau de cada município no período
+  const maxG={};D.forEach(d=>d.L.forEach(o=>{if(!maxG[o.mun]||REL_ORD[o.g]>REL_ORD[maxG[o.mun].g])maxG[o.mun]={g:o.g,ev:d.ev}}));
+  const munis=Object.keys(maxG),cnt=g=>munis.filter(m=>maxG[m].g===g).length,soma=f=>D.reduce((a,d)=>a+d[f],0);
+  const nrMax=Math.max(0,...D.map(d=>d.nr?d.nr.max:0));
+  const logo1=document.querySelector(".logo-dc").src,logo2=document.querySelector(".logo-fe").src;
+  const mapa=`<svg viewBox="0 0 ${MAP_W} ${MAP_H}" xmlns="http://www.w3.org/2000/svg">${MUNIS.map(m=>`<path d="${m.d}" fill="${REL_G[(maxG[m.n]||{}).g||"none"]}" stroke="#fff" stroke-width="1"/>`).join("")}${
+    MUNIS.filter(m=>maxG[m.n]&&maxG[m.n].g!=="obs").map(m=>`<text x="${m.c[0]}" y="${m.c[1]-14}" text-anchor="middle" font-size="15" font-weight="700" fill="#141d33" stroke="#fff" stroke-width="4" paint-order="stroke">${esc(m.n)}</text>`).join("")}</svg>`;
+  const kpi=(v,l,c)=>`<div class="k" style="border-top-color:${c}"><b>${v}</b><span>${l}</span></div>`;
+  const chipG=g=>`<span class="g" style="background:${REL_G[g]};color:${g==="obs"?"#141d33":"#fff"}">${g==="obs"?"Abaixo do grau 1":GL[g]}</span>`;
+  const porGrau=["g3","g2","g1","obs"].map(g=>{const ms=munis.filter(m=>maxG[m].g===g).sort((a,b)=>a.localeCompare(b,"pt-BR"));return ms.length?`<p class="pg">${chipG(g)} ${ms.map(esc).join(" · ")}</p>`:""}).join("");
+  const secEv=d=>{
+    const pn=d.links.filter(l=>l.tipo==="painel"),mt=d.links.filter(l=>l.tipo!=="painel");
+    const nrTxt=d.nr?`<span class="nr" style="background:${REL_NR[d.nr.max-1]}">NR ${d.nr.max}</span>`:"";
+    const tab=`<table><thead><tr><th>#</th><th>Município</th><th>REDEC</th><th>Grau</th><th>Critérios atingidos</th><th>Danos humanos</th></tr></thead><tbody>${d.L.map((o,i)=>`<tr><td>${i+1}</td><td><b>${esc(o.mun)}</b></td><td>${esc((RED[o.mun]||REDEC[o.mun])||"–")}</td><td>${chipG(o.g)}</td><td>${o.hist?"–":o.n+" de 10"}</td><td>${[o.dh?o.dh+" desalojados":"",o.db?o.db+" desabrigados":"",o.ob?o.ob+" óbitos":""].filter(Boolean).join(" · ")||"–"}</td></tr>`).join("")}</tbody></table>`;
+    const det=d.L.map(o=>`<div class="mun"><h4>${esc(o.mun)} ${chipG(o.g)}</h4>${o.hist?`<p>${esc(o.hist)}${o.histDesc?": "+esc(o.histDesc):""}</p>`:`<ul>${o.crits.map(x=>`<li><b>${x.c+1}. ${esc(CRITS[x.c].n)}:</b> ${x.tipos.map(t=>(t.q>1?t.q+" × ":"")+esc(t.t)).join("; ")}${x.ds.length?`<div class="d">${x.ds.map(z=>linkify(z,d.ev)).join("<br>")}</div>`:""}</li>`).join("")}</ul>`}</div>`).join("");
+    return `<section class="ev"><h2>Evento de ${esc(d.ev)} ${nrTxt}</h2>
+      <p class="sub">${d.L.length} ${d.L.length>1?"municípios":"município"} com ocorrência · ${["g3","g2","g1"].map(g=>d.L.filter(o=>o.g===g).length+" em "+GL[g].toLowerCase()).join(" · ")}${d.dh||d.db||d.ob?` · ${d.dh} desalojados · ${d.db} desabrigados · ${d.ob} óbitos`:""}</p>
+      ${pn.length?`<p class="pnl">${pn.map(l=>`<a class="pbtn" href="${esc(l.url)}">Painel Específico do Evento ↗</a> <span class="purl">${esc(l.url)}</span>`).join("<br>")}</p>`:""}
+      ${tab}<h3>Detalhamento por município</h3>${det}
+      ${mt.length?`<h3>Matérias e links</h3><ul class="mt">${mt.map(l=>`<li>${l.mun?esc(l.mun)+": ":""}<a href="${esc(l.url)}">${esc(l.titulo||l.url)}</a></li>`).join("")}</ul>`:""}</section>`};
+  const agora=new Date().toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"});
+  const html=`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Relatório · Chuvas Intensas · ${per}</title>
+<style>
+@page{size:A4;margin:14mm 12mm 16mm}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Arial,Helvetica,sans-serif;color:#1c2b3f;font-size:12.5px;line-height:1.45;background:#eef1f6}
+.doc{max-width:900px;margin:0 auto;background:#fff;padding:0 0 20px}
+.bar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#13315c;color:#fff;padding:8px 14px;font-size:13px;z-index:5}
+.bar button{border:0;border-radius:6px;background:#ff6e1f;color:#fff;font-weight:700;padding:7px 14px;cursor:pointer;font-size:13px}
+header{background:#0b2545;color:#fff;border-bottom:4px solid #ff6e1f;padding:18px 24px;display:flex;gap:18px;align-items:center}
+header img{height:64px}header .t{flex:1}
+header .kk{color:#ff6e1f;font-size:10.5px;font-weight:700;letter-spacing:.12em}
+header h1{margin:2px 0 2px;font-size:22px}header p{margin:0;color:#b0c8e0;font-size:12px}
+main{padding:16px 24px}
+h2{font-size:17px;color:#0b2545;margin:18px 0 4px;display:flex;align-items:center;gap:8px;border-bottom:2px solid #d5dce6;padding-bottom:4px}
+h3{font-size:13.5px;color:#13315c;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.05em}
+h4{font-size:13px;margin:0 0 3px;display:flex;align-items:center;gap:6px}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:8px 0}
+.k{border:1px solid #d5dce6;border-top:4px solid #0b2545;border-radius:8px;padding:7px 9px}.k b{display:block;font-size:20px;color:#0b2545}.k span{font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:#5b6676}
+.res{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:start}
+.res svg{width:100%;height:auto;border:1px solid #d5dce6;border-radius:8px;background:#f7f9fc}
+.leg{display:flex;flex-wrap:wrap;gap:8px;font-size:11px;margin-top:4px}.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.pg{margin:0 0 6px}
+.g{display:inline-block;border-radius:4px;padding:1px 6px;font-size:10.5px;font-weight:700;white-space:nowrap}
+.nr{display:inline-block;border-radius:4px;padding:1px 7px;font-size:11px;font-weight:700;color:#fff}
+.sub{margin:0 0 6px;color:#5b6676}.pnl{margin:0 0 8px;font-size:12px}
+.pbtn{display:inline-block;background:#ff6e1f;color:#fff!important;text-decoration:none;font-weight:700;border-radius:6px;padding:4px 10px;margin-right:6px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.purl{color:#5b6676;font-size:11px;word-break:break-all}
+.fonte{margin-top:14px;padding:10px 12px;border:1px solid #d5dce6;border-top:3px solid #0b2545;border-radius:8px;font-size:12px}.fonte b{color:#0b2545}
+table{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:11.5px}th{background:#0b2545;color:#fff;text-align:left;padding:5px 6px;font-weight:600}td{padding:4px 6px;border-bottom:1px solid #e3e8f0;vertical-align:top}tr:nth-child(even) td{background:#f7f9fc}
+.mun{border-left:3px solid #ff6e1f;padding:4px 0 4px 10px;margin:0 0 8px;break-inside:avoid}.mun ul{margin:0;padding-left:16px}.mun li{margin:1px 0}.mun p{margin:0}
+.d{color:#5b6676;font-size:11.5px;white-space:pre-line}
+a{color:#1d4f91;word-break:break-all}a.lk,a.pl,a.pbtn{word-break:normal;white-space:nowrap}
+.tardio{display:inline-block;margin-left:5px;padding:0 6px;border-radius:999px;background:#fdebd3;color:#8a4b00;font-size:9.5px;font-weight:700;text-transform:uppercase}
+.nota{margin-top:16px;padding:8px 10px;background:#f7f9fc;border-left:3px solid #24408f;font-size:11.5px}
+footer{padding:8px 24px 0;font-size:10.5px;color:#5b6676;text-align:center}
+.ev+.ev{break-before:page}
+@media print{body{background:#fff}.bar{display:none}.doc{max-width:none}header,th,.g,.nr,.k,.tardio{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media (max-width:700px){.kpis{grid-template-columns:repeat(3,1fr)}.res{grid-template-columns:1fr}header img{height:44px}}
+</style></head><body><div class="doc">
+<div class="bar"><span>Relatório pronto. Para o PDF, use "Salvar como PDF" na janela de impressão.</span><button onclick="window.print()">Salvar em PDF / Imprimir</button></div>
+<header><img src="${logo1}" alt="Defesa Civil RJ"><img src="${logo2}" alt="Força Especializada SEDEC-RJ"><div class="t"><div class="kk">SEDEC-RJ · DEFESA CIVIL DO ESTADO DO RIO DE JANEIRO</div><h1>Relatório · Chuvas Intensas · ${per}</h1><p>Impactos por município segundo a Matriz ICR · gerado em ${agora} a partir do Painel Situacional</p></div></header>
+<main>
+<h2>Resumo do período</h2>
+<div class="kpis">${kpi(munis.length,munis.length>1?"municípios com ocorrência":"município com ocorrência","#0b2545")}${kpi(cnt("g3"),"grau 3 · muito alto",REL_G.g3)}${kpi(cnt("g2"),"grau 2 · alto",REL_G.g2)}${kpi(cnt("g1"),"grau 1 · moderado",REL_G.g1)}${kpi(soma("dh")+" / "+soma("db"),"desalojados / desabrigados","#13315c")}${kpi(nrMax?"NR "+nrMax:"–","maior Nível de Resposta",nrMax?REL_NR[nrMax-1]:"#d5dce6")}</div>
+${soma("ob")?`<p><b>Óbitos registrados no período: ${soma("ob")}</b></p>`:""}
+<div class="res"><div>${mapa}<div class="leg"><span><i style="background:${REL_G.g3}"></i>Grau 3</span><span><i style="background:${REL_G.g2}"></i>Grau 2</span><span><i style="background:${REL_G.g1}"></i>Grau 1</span><span><i style="background:${REL_G.obs}"></i>Abaixo do grau 1</span><span><i style="background:${REL_G.none};border:1px solid #ccd"></i>Sem registro</span></div></div>
+<div><h3 style="margin-top:0">Maior grau de cada município${D.length>1?" no período":""}</h3>${porGrau}${D.length===1&&D[0].links.some(l=>l.tipo==="painel")?`<h3>Painel Específico do Evento</h3><p class="pg">${D[0].links.filter(l=>l.tipo==="painel").map(l=>`<a class="pl" href="${esc(l.url)}">Painel Específico do Evento ↗</a>`).join("<br>")}</p>`:""}${D.length>1?`<h3>Eventos no período</h3><p class="pg">${D.map(d=>{const pl=d.links.find(l=>l.tipo==="painel");return `${esc(d.ev)} (${d.L.length} mun.)${pl?` · <a class="pl" href="${esc(pl.url)}">Painel Específico do Evento ↗</a>`:""}`}).join("<br>")}</p>`:""}</div></div>
+${D.map(secEv).join("")}
+<p class="nota"><b>Sobre este relatório.</b> Documento de análise e transparência, gerado a partir dos registros do Painel Situacional · Chuvas Intensas (SEDEC-RJ). A classificação segue a Matriz ICR (grau 1 com pelo menos 5 critérios no nível moderado ou acima; grau 2 e grau 3 da mesma forma nos níveis alto e muito alto). Os números refletem os registros disponíveis na data de geração e podem ser atualizados. O acompanhamento em tempo real, para a tomada de decisão, é feito pelo NI2AD (Núcleo Integrado de Inteligência para Apoio à Decisão).</p>
+</main>
+<div class="fonte" style="margin:0 24px"><b>Fonte:</b> Painel Situacional · Chuvas Intensas RJ (SEDEC-RJ) · <a href="https://marceloabelheira-cmd.github.io/PAINEL_CHUVAS_RJ_visaogeral/">https://marceloabelheira-cmd.github.io/PAINEL_CHUVAS_RJ_visaogeral/</a><br><span style="color:#5b6676">Dados de origem: COMDECs, REDECs e SEDEC-RJ · Limites municipais: IBGE · Classificação segundo a Matriz ICR</span></div>
+<footer>SEDEC-RJ · Defesa Civil do Estado do Rio de Janeiro · relatório gerado em ${agora}</footer>
+</div></body></html>`;
+  w.document.open();w.document.write(html);w.document.close();fecharRel();
+}
+document.getElementById("btnRel").onclick=abrirRel;
+document.getElementById("relCanc").onclick=fecharRel;
+document.getElementById("relOk").onclick=gerarRelatorio;
+let REL_DE0="";document.getElementById("relDe").onfocus=e=>{REL_DE0=e.target.value};
+document.getElementById("relDe").onchange=e=>{const a=document.getElementById("relAte"),v=e.target.value;if(!a.value||a.value<v||a.value===REL_DE0)a.value=v;REL_DE0=v;relInfo()};
+document.getElementById("relAte").onchange=relInfo;
+document.getElementById("relOv").addEventListener("click",e=>{if(e.target.id==="relOv")fecharRel()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!document.getElementById("relOv").hidden)fecharRel()});
+
 const tPr=document.getElementById("tProd"),tP=document.getElementById("tPainel"),tF=document.getElementById("tForm"),tA=document.getElementById("tAxr"),tI=document.getElementById("tIcr"),tC=document.getElementById("tCal");
 function tituloEv(){const el=document.getElementById("evTitle");if(!el)return;
   const ult=eventos().filter(dkey).sort((a,b)=>dkey(b)-dkey(a))[0];
