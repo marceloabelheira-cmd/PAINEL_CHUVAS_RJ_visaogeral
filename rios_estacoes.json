@@ -1,0 +1,15 @@
+{
+ "gerado": "2026-12-08T05:10-03:00",
+ "config": "{\"bbox\": {\"lat_max\": -20.35, \"lat_min\": -23.45, \"lon_max\": -40.85, \"lon_min\": -45.25}, \"excluir_codigos\": [], \"ignorar_rios_comecando_com\": [\"RESERVATORIO\", \"CANAL\"], \"incluir_codigos\": [\"58380001\"], \"max_estacoes\": 160, \"rios_fora_rj\": [\"PARAIBA DO SUL\", \"PARAIBUNA\", \"PRETO\", \"MURIAE\", \"POMBA\", \"ITABAPOANA\", \"CARANGOLA\", \"GLORIA\"], \"subbacias\": [58, 57], \"todos_rios_no_rj\": true}",
+ "estacoes": [
+  {
+   "cod": "58380001",
+   "nome": "",
+   "rio": "",
+   "mun": "",
+   "uf": "",
+   "lat": null,
+   "lon": null
+  }
+ ]
+}
