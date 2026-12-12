@@ -189,6 +189,55 @@ button.kpi[aria-expanded="true"]{box-shadow:inset 0 -3px 0 var(--orange)}
 .axr{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 /* Matriz AxR */
 .axr-wrap{display:grid;gap:12px}
+.cd{position:relative}
+.cd .pn{position:absolute;top:2px;right:6px;font:800 19px/1 var(--f-display);color:inherit}
+.cal-leg .lgpn{background:none!important;border:0!important;width:auto!important;font:800 16px/1 var(--f-display);color:var(--fg);font-style:normal;margin-right:2px}
+a.lk{color:var(--accent);font-weight:600;text-decoration:none;white-space:nowrap}
+a.lk:hover{text-decoration:underline}
+.tardio{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#fdebd3;color:#8a4b00;font:700 10.5px var(--f-display);letter-spacing:.06em;text-transform:uppercase;vertical-align:1px;white-space:nowrap}
+:root[data-theme="dark"] .tardio{background:#4a3010;color:#ffcf8f}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tardio{background:#4a3010;color:#ffcf8f}}
+.icrmodo{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.icrmodo button{border:0;background:var(--panel);color:var(--muted);font:700 14px var(--f-display);letter-spacing:.04em;padding:7px 12px;cursor:pointer}
+.icrmodo button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.hcrit{display:flex;flex-wrap:wrap;gap:6px}
+.hcrit button{border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:5px 11px;font:600 13px var(--f-body);cursor:pointer}
+.hcrit button b{font-family:var(--f-mono);color:var(--muted);margin-right:4px}
+.hcrit button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--fg)}
+.hcrit button.rede{border-style:dashed}
+.hfil{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hfil select{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--fg)}
+.hres{font-size:14px;color:var(--fg);margin:0}
+.hres b{font-family:var(--f-display);font-size:16px}
+.hev{border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden}
+.hev>header{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:8px 12px;background:var(--panel2);border-bottom:1px solid var(--line)}
+.hev>header b{font:700 16px var(--f-display);letter-spacing:.03em}
+.hev>header button{border:0;background:none;color:var(--accent);font:600 12.5px var(--f-body);cursor:pointer;padding:0}
+.hrow{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);gap:4px 14px;padding:8px 12px;border-top:1px solid var(--line)}
+.hev>.hrow:first-of-type{border-top:0}
+.hrow .hm{font-weight:700;background:none;border:0;padding:0;text-align:left;color:var(--fg);font:700 14.5px var(--f-body);cursor:pointer}
+.hrow .hm:hover{color:var(--accent)}
+.hrow .hm small{display:block;font:500 11.5px var(--f-body);color:var(--muted)}
+.hrow .ht{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.hrow .ht span{display:inline-flex;align-items:center;gap:5px;font-size:13px;border:1px solid var(--line);border-radius:6px;padding:2px 7px;background:var(--panel)}
+.hrow .ht span i{width:9px;height:9px;border-radius:50%;flex:none}
+.hrow .hd{grid-column:2;font-size:13px;color:var(--muted);line-height:1.45;white-space:pre-line}
+@media (max-width:640px){.hrow{grid-template-columns:1fr}.hrow .hd{grid-column:1}}
+.post{display:grid;gap:10px}
+.post label{display:grid;gap:4px;font:600 12px var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.post input,.post select{font:500 14px var(--f-body);padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--fg);text-transform:none;letter-spacing:0}
+.post select,.post input{width:100%;min-width:0;box-sizing:border-box}
+.post .prow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:560px){.post .prow{grid-template-columns:1fr}}
+.post .pinfo{margin:0;font-size:13.5px;color:var(--fg);background:var(--panel2);border-radius:6px;padding:7px 10px}
+.post .pinfo:empty{display:none}
+.pevs{display:grid;gap:6px}
+.pevs label{display:flex;gap:9px;align-items:flex-start;font:500 14px var(--f-body);text-transform:none;letter-spacing:0;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:7px 10px;cursor:pointer}
+.pevs label:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.pevs label small{display:block;color:var(--muted);font-size:12.5px}
+.pevs input{margin-top:3px}
+.post button.ir{justify-self:start;border:0;border-radius:8px;background:var(--navy);color:#fff;font:700 14px var(--f-display);letter-spacing:.04em;padding:9px 16px;cursor:pointer}
+.post button.ir:disabled{opacity:.45;cursor:default}
 .simeo{display:grid;gap:10px}
 .simeo .shead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .simeo .sk{font:700 15px var(--f-display);letter-spacing:.14em;color:var(--orange)}
@@ -741,16 +790,31 @@ button.cd.nvd small{font-weight:700}
       </div>
     </div>
   </section>
-  <p class="papel"><i aria-hidden="true">i</i><span><b>Painel de análise, estudo e transparência</b> do monitoramento e da atuação do Sistema de Defesa Civil. O acompanhamento em tempo real, para a tomada de decisão, é feito pelo NI2AD, em plantão 24&nbsp;h: <a href="https://analistadegeoinformacao.github.io/painel-fe-sedec-rj/#amb=sisgeo" target="_blank" rel="noopener">Painel do NI2AD ↗</a></span></p>
+  <p class="papel"><i aria-hidden="true">i</i><span><b>Painel de análise, estudo e transparência</b> do monitoramento e da atuação do Sistema de Defesa Civil. O acompanhamento em tempo real, para a tomada de decisão, é feito pelo NI2AD (Núcleo Integrado de Inteligência para Apoio à Decisão), em plantão 24&nbsp;h: <a href="https://analistadegeoinformacao.github.io/painel-fe-sedec-rj/#amb=sisgeo" target="_blank" rel="noopener">Painel do NI2AD ↗</a></span></p>
   </div>
 
   <div id="vwIcr" class="axr-wrap" hidden>
     <section class="panel icr-bar">
-      <div><h2 style="font-size:22px">Matriz ICR · Escala de impactos</h2><span class="lbl" id="icrSub"></span></div>
-      <label class="lbl" for="icrMun" style="display:flex;gap:8px;align-items:center">Destacar município <select id="icrMun"></select></label>
+      <div><h2 style="font-size:22px" id="icrTit">Matriz ICR · Escala de impactos</h2><span class="lbl" id="icrSub"></span></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+        <div class="icrmodo" role="group" aria-label="Visão da Matriz ICR"><button type="button" id="icrM1" aria-pressed="true">Escala do evento</button><button type="button" id="icrM2" aria-pressed="false">Histórico por critério</button></div>
+        <label class="lbl" for="icrMun" id="icrMunL" style="display:flex;gap:8px;align-items:center">Destacar município <select id="icrMun"></select></label>
+      </div>
     </section>
+    <div id="icrEscala" class="axr-wrap">
     <div class="icr-wrap"><table class="icrt" id="icrt"></table></div>
     <p class="foot" style="text-align:left;margin:0">Referência da Matriz ICR-S2ID para Chuvas Intensas. Ao escolher um município, ficam em destaque os níveis que ele atingiu em cada critério no evento selecionado.</p>
+    </div>
+    <div id="icrHist" class="axr-wrap" hidden>
+      <section class="panel" style="display:grid;gap:10px">
+        <div class="hcrit" id="hCrit" role="group" aria-label="Critério"></div>
+        <div class="hfil"><label class="lbl" style="display:flex;gap:6px;align-items:center">Período <select id="hPer"></select></label>
+          <label class="lbl" style="display:flex;gap:6px;align-items:center">Município <select id="hMun"></select></label></div>
+        <p class="hres" id="hRes"></p>
+      </section>
+      <div id="hLista" style="display:grid;gap:10px"></div>
+      <p class="foot" style="text-align:left;margin:0">Histórico montado a partir dos registros da planilha, com o detalhamento por critério. O período nov/2025 a abr/2026 foi registrado só com o grau de cada município, sem o detalhamento por critério, e por isso não aparece aqui (ver o Calendário Situacional).</p>
+    </div>
   </div>
 
   <div id="vwAxr" class="axr-wrap" hidden>
@@ -791,6 +855,7 @@ button.cd.nvd small{font-weight:700}
         <span><i style="background:var(--g1)"></i>Grau 1</span>
         <span><i style="background:var(--g2)"></i>Grau 2</span>
         <span><i style="background:var(--g3)"></i>Grau 3</span>
+        <span><i class="lgpn" aria-hidden="true">*</i>Painel do Evento (específico e detalhado) neste dia</span>
       </div>
       <div class="calficha" id="calFicha" hidden></div>
       <div class="caldash" id="calDash" hidden>
@@ -800,7 +865,7 @@ button.cd.nvd small{font-weight:700}
     </section>
     <div class="cal-grid" id="calGrid"></div>
     <p class="foot" id="calFoot" style="text-align:left;margin:0"></p>
-    <p class="papel"><i aria-hidden="true">i</i><span><b>Painel de análise, estudo e transparência</b> do monitoramento e da atuação do Sistema de Defesa Civil. O acompanhamento em tempo real, para a tomada de decisão, é feito pelo NI2AD, em plantão 24&nbsp;h: <a href="https://analistadegeoinformacao.github.io/painel-fe-sedec-rj/#amb=sisgeo" target="_blank" rel="noopener">Painel do NI2AD ↗</a></span></p>
+    <p class="papel"><i aria-hidden="true">i</i><span><b>Painel de análise, estudo e transparência</b> do monitoramento e da atuação do Sistema de Defesa Civil. O acompanhamento em tempo real, para a tomada de decisão, é feito pelo NI2AD (Núcleo Integrado de Inteligência para Apoio à Decisão), em plantão 24&nbsp;h: <a href="https://analistadegeoinformacao.github.io/painel-fe-sedec-rj/#amb=sisgeo" target="_blank" rel="noopener">Painel do NI2AD ↗</a></span></p>
     <section class="panel simeo" aria-label="SIMEO">
       <div class="shead"><span class="sk">SIMEO</span><span class="sn">Sistema Integrado de Matrizes Estratégicas e Operacionais</span>
         <button type="button" class="sinfo-b" id="simeoB" aria-expanded="false" aria-controls="simeoInfo">ⓘ O que é o SIMEO?</button></div>
@@ -893,6 +958,16 @@ button.cd.nvd small{font-weight:700}
         <li>O grau validado pela equipe fica na aba <b>Validação</b>. Os pesos de cada tipo ficam na aba <b>Pesos</b>.</li>
         <li>Para incluir o <b>painel específico de um dia</b> ou uma <b>matéria</b>, escreva uma linha na aba <b>Links</b>: data do evento, município (em branco quando vale para o dia todo), tipo, título e link. O painel mostra em até 1 minuto.</li>
       </ol>
+    </section>
+    <section class="panel post" id="postBox">
+      <div class="panel-h" style="margin:0"><h2>Registrar postagem de rede social</h2><span class="lbl">Instagram e outras</span></div>
+      <p style="margin:0;font-size:14px">Cole o link. No Instagram a data da postagem é lida do próprio link. O painel sugere o evento de origem, inclusive quando a postagem veio dias depois (efeito tardio), e abre o editor já preenchido para você conferir e enviar.</p>
+      <label>Link da postagem<input type="url" id="pLink" placeholder="https://www.instagram.com/p/…" autocomplete="off"></label>
+      <div class="prow"><label>Data da postagem<input type="date" id="pData"></label><label>Município<select id="pMun"></select></label></div>
+      <p class="pinfo" id="pInfo"></p>
+      <div><span class="lbl">Evento de origem</span><div class="pevs" id="pEvs" style="margin-top:6px"></div></div>
+      <div class="prow"><label>Critério<select id="pCrit"></select></label><label>Tipo de ocorrência<select id="pTipo"></select></label></div>
+      <button type="button" class="ir" id="pIr" disabled>Continuar no editor ›</button>
     </section>
     <section class="panel">
       <div class="panel-h"><h2>Aguardando confirmação</h2><span class="lbl" id="regN"></span></div>
@@ -1286,7 +1361,26 @@ function blocoImprensa(mun){
   const ml=linksDo(EV,mun).filter(l=>l.tipo!=="painel");if(!ml.length)return "";
   return `<div class="mlinks"><span class="lbl">Na imprensa</span>${ml.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener" title="${esc(l.titulo)}">${esc(l.titulo)} ↗</a>`).join("")}</div>`;
 }
-const linkify=s=>esc(s).replace(/https?:\/\/[^\s<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">link ↗</a>`);
+// Data da postagem do Instagram: o código do link (/p/XXXX, /reel/XXXX) traz o momento da publicação
+const IG_AB="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+function igCod(u){const m=/instagram\.com\/(?:[A-Za-z0-9_.]+\/)?(p|reels?|tv)\/([A-Za-z0-9_-]{6,})/i.exec(u||"");return m?{tipo:m[1].toLowerCase()==="p"?"p":m[1].toLowerCase()==="tv"?"tv":"reel",cod:m[2].slice(0,11)}:null}
+function igData(u){const x=igCod(u);if(!x||typeof BigInt!=="function")return null;let n=0n;
+  for(const ch of x.cod){const i=IG_AB.indexOf(ch);if(i<0)return null;n=n*64n+BigInt(i)}
+  const ms=Number(n>>23n)+1314220021721;return ms>1.4e12&&ms<Date.now()+864e5?new Date(ms):null}
+const igLimpo=u=>{const x=igCod(u);return x?`https://www.instagram.com/${x.tipo}/${x.cod}/`:String(u||"").trim()};
+const dKeyDate=d=>d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+const ddmm=d=>String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0");
+function diasEntre(k1,k2){const f=k=>Date.UTC(Math.floor(k/10000),Math.floor(k/100)%100-1,k%100);return Math.round((f(k2)-f(k1))/864e5)}
+function rotLink(u){const h=dominio(u);
+  if(/instagram\.com$/.test(h))return "Instagram";if(/(youtube\.com|youtu\.be)$/.test(h))return "YouTube";if(/facebook\.com|fb\.watch/.test(h))return "Facebook";
+  if(/tiktok\.com$/.test(h))return "TikTok";if(/(^|\.)(x|twitter)\.com$/.test(h))return "X";if(/kwai/.test(h))return "Kwai";if(/threads\.net$/.test(h))return "Threads";
+  return h||"link"}
+const REDE_RE=/instagram\.com|youtube\.com|youtu\.be|facebook\.com|fb\.watch|tiktok\.com|(?:\/\/|\.)x\.com|twitter\.com|kwai|threads\.net/i;
+// links com rótulo; no Instagram mostra a data da postagem e, se veio 2+ dias depois do evento, o selo "efeito tardio"
+const linkify=(s,ev)=>esc(s).replace(/https?:\/\/[^\s<]+/g,u=>{const raw=u.replace(/&amp;/g,"&"),d=igData(raw);
+  if(!d)return `<a class="lk" href="${u}" target="_blank" rel="noopener">${esc(rotLink(raw))} ↗</a>`;
+  const ke=dkey(ev===undefined?EV:ev),late=ke?diasEntre(ke,dKeyDate(d)):0;
+  return `<a class="lk" href="${u}" target="_blank" rel="noopener" title="Postagem de ${d.toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})}">Instagram · ${ddmm(d)} ↗</a>${late>=2?`<span class="tardio" title="Postagem feita ${late} dias depois do evento">efeito tardio · +${late} dias</span>`:""}`});
 document.addEventListener("click",e=>{document.querySelectorAll(".evlinks details[open]").forEach(d=>{if(!d.contains(e.target))d.open=false})});
 
 function compute(){
@@ -1383,6 +1477,7 @@ MUNIS.forEach(m=>{const p=document.createElementNS(NS,"path");p.setAttribute("d"
 function render(){
   if(!document.getElementById("vwCal").hidden)renderCal();
   if(!document.getElementById("vwNR").hidden)renderNRCal();
+  if(!document.getElementById("vwIcr").hidden&&typeof ICR_MODO!=="undefined"&&ICR_MODO==="hist")renderHist();
   DATA=compute();document.body.classList.toggle("public",PUBLIC);renderNR();
   tituloEv();renderEvLinks();
   document.getElementById("evSub").innerHTML=`<span class="srcdot ${SRC==="planilha"?"on":SRCMSG.startsWith("Conectando")?"":"err"}"></span>`+esc(SRC==="planilha"?`Planilha Google · lida às ${LIDO} · atualiza a cada minuto`:SRCMSG);
@@ -1765,8 +1860,8 @@ function renderCal(){
       const k=y*10000+(m+1)*100+d,s=CAL_S[k],e=s&&mun?gMun(s,mun):s,cls=["cd"];
       if(k===hk)cls.push("hoje");if(k>hk)cls.push("fut");
       if(e){nImp++;cls.push(e.g);if(k===cur)cls.push("cur");
-        cells+=mun?`<button type="button" class="${cls.join(" ")}" data-k="${k}" aria-label="${esc(rotuloDiaMun(s,e))}"><b>${d}</b>${gCurto(e.g)?`<small>${gCurto(e.g)}</small>`:""}</button>`
-          :`<button type="button" class="${cls.join(" ")}" data-k="${k}" aria-label="${esc(rotuloDia(s))}"><b>${d}</b><small>${s.n}<span class="u"> mun.</span></small></button>`}
+        cells+=mun?`<button type="button" class="${cls.join(" ")}" data-k="${k}" aria-label="${esc(rotuloDiaMun(s,e))}${s.pn?". Tem Painel do Evento":""}"><b>${d}</b>${s.pn?'<i class="pn" aria-hidden="true">*</i>':""}${gCurto(e.g)?`<small>${gCurto(e.g)}</small>`:""}</button>`
+          :`<button type="button" class="${cls.join(" ")}" data-k="${k}" aria-label="${esc(rotuloDia(s))}${s.pn?". Tem Painel do Evento":""}"><b>${d}</b>${s.pn?'<i class="pn" aria-hidden="true">*</i>':""}<small>${s.n}<span class="u"> mun.</span></small></button>`}
       else cells+=`<span class="${cls.join(" ")} none"${k===hk?' title="Hoje"':""}><b>${d}</b></span>`;
     }
     nP+=nImp;
@@ -1913,10 +2008,60 @@ tC.onclick=()=>{showTab("cal");renderCal()};
 tPr.onclick=()=>{showTab(document.getElementById("vwProd").hidden?"prod":"painel");scrollTo({top:0,behavior:"smooth"})};
 document.getElementById("prodVoltar").onclick=()=>showTab("painel");
 (function(){const a=document.querySelector("img.logo-fe"),b=document.getElementById("prodFeLogo");if(a&&b)b.src=a.src})();
-tF.onclick=()=>showTab("form");
+tF.onclick=()=>{showTab("form");postIniciar()};
 tA.onclick=()=>{showTab("axr");setAxrView(AXR_VIEW)};
-tI.onclick=()=>{ICR_MUN=DATA.some(o=>o.mun===SEL)?SEL:ICR_MUN;showTab("icr");renderIcr()};
+tI.onclick=()=>{ICR_MUN=DATA.some(o=>o.mun===SEL)?SEL:ICR_MUN;showTab("icr");setIcrModo(ICR_MODO)};
 document.getElementById("icrMun").onchange=e=>{ICR_MUN=e.target.value;renderIcr()};
+// ================= Histórico por critério =================
+let ICR_MODO="escala",H_C=8,H_PER="",H_MUN="";
+const NIVEL_COR={1:"var(--g1)",2:"var(--g2)",3:"var(--g3)"};
+function setIcrModo(m){ICR_MODO=m;document.getElementById("icrM1").setAttribute("aria-pressed",m==="escala");document.getElementById("icrM2").setAttribute("aria-pressed",m==="hist");
+  document.getElementById("icrEscala").hidden=m!=="escala";document.getElementById("icrHist").hidden=m!=="hist";document.getElementById("icrMunL").style.display=m==="escala"?"flex":"none";
+  document.getElementById("icrTit").textContent=m==="escala"?"Matriz ICR · Escala de impactos":"Matriz ICR · Histórico por critério";
+  if(m==="hist"){document.getElementById("icrSub").textContent="Todos os municípios e eventos com detalhamento por critério";renderHist()}else renderIcr()}
+function gruposHist(){
+  const G=new Map();
+  ALL.forEach(r=>{if(!r.ok||!(r.c>=0)||!CRITS[r.c])return;const k=r.ev+"|"+r.mun+"|"+r.c;let g=G.get(k);
+    if(!g){g={ev:r.ev,k:dkey(r.ev),mun:r.mun,c:r.c,tipos:new Map(),ds:new Set()};G.set(k,g)}
+    const tl=r.tl||((CRITS[r.c].t[r.t])||[""])[0];if(tl){const w=(CRITS[r.c].t.find(y=>y[0]===tl)||[0,1])[1];g.tipos.set(tl,{q:r.q,w})}
+    const d=String(r.d||"").trim();if(d&&!/^Peso de calibra/.test(d))g.ds.add(d)});
+  return [...G.values()].filter(g=>g.k&&g.tipos.size)}
+function renderHist(){
+  const box=document.getElementById("hLista");if(!box)return;
+  const todos=gruposHist();
+  document.getElementById("hCrit").innerHTML=CRITS.map((cr,c)=>`<button type="button" data-c="${c}" aria-pressed="${H_C===c}"><b>${c+1}</b>${esc(cr.n)}</button>`).join("")+
+    `<button type="button" class="rede" data-c="rede" aria-pressed="${H_C==="rede"}">Só links de redes sociais</button>`;
+  // períodos (semestres) com registro
+  const pers=[...new Set(todos.map(g=>perIni(mesIdx(g.k))))].sort((a,b)=>b-a);
+  if(H_PER!==""&&!pers.includes(+H_PER))H_PER="";
+  document.getElementById("hPer").innerHTML=`<option value="">Todos</option>`+pers.map(q=>`<option value="${q}"${String(q)===String(H_PER)?" selected":""}>${perNome(q)}</option>`).join("");
+  let L=todos.filter(g=>H_C==="rede"?[...g.ds].some(d=>REDE_RE.test(d)):g.c===H_C).filter(g=>H_PER===""||perIni(mesIdx(g.k))===+H_PER);
+  const munis=[...new Set(L.map(g=>g.mun))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+  if(H_MUN&&!munis.includes(H_MUN))H_MUN="";
+  document.getElementById("hMun").innerHTML=`<option value="">Todos</option>`+munis.map(m=>`<option${m===H_MUN?" selected":""}>${esc(m)}</option>`).join("");
+  if(H_MUN)L=L.filter(g=>g.mun===H_MUN);
+  L.sort((a,b)=>b.k-a.k||a.mun.localeCompare(b.mun,"pt-BR")||a.c-b.c);
+  const evs=[...new Set(L.map(g=>g.ev))],cont={};L.forEach(g=>cont[g.mun]=(cont[g.mun]||0)+1);
+  const top=Object.entries(cont).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"pt-BR")).slice(0,3);
+  const nome=H_C==="rede"?"links de redes sociais":CRITS[H_C].n;
+  const nLinks=L.reduce((n,g)=>n+[...g.ds].join(" ").split(/\s+/).filter(x=>REDE_RE.test(x)).length,0);
+  document.getElementById("hRes").innerHTML=L.length?`<b>${esc(nome)}</b> · ${L.length} ${L.length>1?"registros":"registro"} em ${evs.length} ${evs.length>1?"eventos":"evento"} e ${Object.keys(cont).length} ${Object.keys(cont).length>1?"municípios":"município"}${nLinks?` · ${nLinks} ${nLinks>1?"links":"link"} de redes sociais`:""}${!H_MUN&&top.length>1?`<br><span class="lbl">Mais frequentes: ${top.map(([m,n])=>esc(m)+" ("+n+")").join(" · ")}</span>`:""}`
+    :`<b>${esc(nome)}</b> · nenhum registro com esses filtros.`;
+  box.innerHTML=evs.map(ev=>{const gs=L.filter(g=>g.ev===ev);
+    return `<section class="hev"><header><b>${esc(ev)}</b><button type="button" data-ev="${esc(ev)}">abrir o evento ›</button></header>${gs.map(g=>{
+      const tipos=[...g.tipos].map(([t,x])=>`<span><i style="background:${NIVEL_COR[x.w]||"var(--obs)"}"></i>${x.q>1?x.q+" × ":""}${esc(t)}</span>`).join("");
+      const ds=[...g.ds].filter(d=>H_C!=="rede"||REDE_RE.test(d));
+      return `<div class="hrow"><button type="button" class="hm" data-ev="${esc(g.ev)}" data-m="${esc(g.mun)}">${esc(g.mun)}${H_C==="rede"?`<small>${esc(CRITS[g.c].n)}</small>`:""}</button><div class="ht">${tipos}</div>${ds.length?`<div class="hd">${ds.map(d=>linkify(d,g.ev)).join("<br>")}</div>`:""}</div>`}).join("")}</section>`}).join("");
+}
+document.getElementById("icrM1").onclick=()=>setIcrModo("escala");
+document.getElementById("icrM2").onclick=()=>setIcrModo("hist");
+document.getElementById("hCrit").addEventListener("click",e=>{const b=e.target.closest("button[data-c]");if(!b)return;H_C=b.dataset.c==="rede"?"rede":+b.dataset.c;renderHist()});
+document.getElementById("hPer").onchange=e=>{H_PER=e.target.value;renderHist()};
+document.getElementById("hMun").onchange=e=>{H_MUN=e.target.value;renderHist()};
+document.getElementById("hLista").addEventListener("click",e=>{const b=e.target.closest("button[data-ev]");if(!b)return;
+  EV=b.dataset.ev;DRILL=null;const L=compute(),o=(b.dataset.m&&L.find(x=>x.mun===b.dataset.m))||L[0];SEL=o?o.mun:SEL;showTab("painel");render();
+  if(b.dataset.m)setTimeout(()=>{const d=document.getElementById("detail");if(d)d.scrollIntoView({behavior:"smooth",block:"start"})},60)});
+
 document.getElementById("axrSo").onchange=()=>setAxrView(AXR_VIEW);
 document.getElementById("axrV1").onclick=()=>setAxrView("op");
 document.getElementById("axrV2").onclick=()=>setAxrView("cl");
@@ -1949,9 +2094,55 @@ function estadoMun(ev,mun){
   });
   return {st,det,fontes:[...fontes]};
 }
+
+// ================= Registrar postagem de rede social =================
+let PRE=null;
+const POST_JANELA=15;
+function postEventos(mun,k){
+  const S=resumoCache(),evs=eventos().filter(e=>{const d=dkey(e);return d&&d<=k&&diasEntre(d,k)<=POST_JANELA}).sort((a,b)=>dkey(b)-dkey(a));
+  return evs.map(e=>{const s=S[dkey(e)],o=s&&s.list.find(x=>x.mun===mun);return {ev:e,k:dkey(e),tem:!!o,g:o?o.g:null,n:s?s.n:0}})}
+function postAtualizar(manterEv){
+  const link=document.getElementById("pLink").value.trim(),dIn=document.getElementById("pData"),mun=document.getElementById("pMun").value,info=document.getElementById("pInfo");
+  const d=igData(link);
+  if(d&&!dIn.dataset.manual)dIn.value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  info.textContent=d?`Data lida do link: postagem de ${d.toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})}.`:(link&&/instagram\.com/i.test(link)?"Não consegui ler a data deste link. Informe a data da postagem.":"");
+  const box=document.getElementById("pEvs"),ir=document.getElementById("pIr");
+  if(!dIn.value||!mun){box.innerHTML=`<span class="lbl">Informe o link (ou a data) e o município.</span>`;ir.disabled=true;return}
+  const [y,m,dd]=dIn.value.split("-"),k=+y*10000+ +m*100+ +dd,hoje=`${dd}/${m}/${y}`;
+  const L=postEventos(mun,k),prev=manterEv&&(box.querySelector("input:checked")||{}).value;
+  let sug=(L.find(x=>x.tem)||L.find(x=>x.k===k)||{}).ev||hoje;
+  if(prev&&(prev===hoje||L.some(x=>x.ev===prev)))sug=prev;
+  const vis=x=>x.tem||diasEntre(x.k,k)<=1||x.ev===sug;
+  const opt=x=>{const late=diasEntre(x.k,k);
+    return `<label><input type="radio" name="pEv" value="${esc(x.ev)}"${x.ev===sug?" checked":""}><span><b>${esc(x.ev)}</b>${late?` · ${late} ${late>1?"dias":"dia"} antes da postagem`:" · mesmo dia"}<small>${x.tem?`${esc(mun)} já tem registro neste evento (${x.g==="obs"?"abaixo do grau 1":GL[x.g]})`:`${esc(mun)} ainda sem registro · ${x.n} ${x.n>1?"municípios":"município"} no evento`}</small></span></label>`};
+  const opts=L.filter(vis).map(opt),outros=L.filter(x=>!vis(x));
+  if(!L.some(x=>x.ev===hoje))opts.push(`<label><input type="radio" name="pEv" value="${hoje}"${sug===hoje?" checked":""}><span><b>Novo evento em ${hoje}</b><small>quando a postagem não tem relação com um evento anterior</small></span></label>`);
+  box.innerHTML=opts.join("")+(outros.length?`<details><summary class="lbl" style="cursor:pointer">Outros eventos nos ${POST_JANELA} dias anteriores (${outros.length})</summary><div class="pevs" style="margin-top:6px">${outros.map(opt).join("")}</div></details>`:"");ir.disabled=!link;
+}
+function postTipos(){const c=+document.getElementById("pCrit").value,t=document.getElementById("pTipo");
+  t.innerHTML=tiposForm(c).map(([n,w])=>`<option${n==="Repercussão em redes sociais locais"?" selected":""}>${esc(n)}</option>`).join("")}
+function postIniciar(){
+  const pm=document.getElementById("pMun");if(!pm||pm.options.length)return;
+  pm.innerHTML=`<option value="">Escolha…</option>`+[...new Set(MUNIS.map(m=>m.n))].sort((a,b)=>a.localeCompare(b,"pt-BR")).map(n=>`<option>${esc(n)}</option>`).join("");
+  const pc=document.getElementById("pCrit"),rs=CRITS.findIndex(c=>c.k==="RS");
+  pc.innerHTML=CRITS.map((c,i)=>`<option value="${i}"${i===rs?" selected":""}>${i+1}. ${esc(c.n)}</option>`).join("");postTipos();
+  document.getElementById("pLink").oninput=()=>{document.getElementById("pData").dataset.manual="";postAtualizar(false)};
+  document.getElementById("pData").onchange=e=>{e.target.dataset.manual="1";postAtualizar(false)};
+  pm.onchange=()=>postAtualizar(false);pc.onchange=postTipos;
+  document.getElementById("pIr").onclick=()=>{
+    const link=document.getElementById("pLink").value.trim(),mun=document.getElementById("pMun").value,ev=(document.querySelector("#pEvs input:checked")||{}).value;
+    if(!link||!mun||!ev)return;
+    const [y,m,d]=document.getElementById("pData").value.split("-"),kp=+y*10000+ +m*100+ +d,late=diasEntre(dkey(ev),kp);
+    const limpo=igLimpo(link),linha=late>=1?`Postagem de ${d}/${m}/${y} (+${late} ${late>1?"dias":"dia"} após o evento): ${limpo}`:`Postagem: ${limpo}`;
+    PRE={c:+document.getElementById("pCrit").value,t:document.getElementById("pTipo").value,linha,link:limpo};
+    abrirEditor(mun,ev);
+    ["pLink","pData"].forEach(i=>{const x=document.getElementById(i);x.value="";x.dataset.manual=""});document.getElementById("pInfo").textContent="";postAtualizar(false)};
+  postAtualizar(false);
+}
 function abrirEditor(mun,ev){
   ev=ev||EV;const e=estadoMun(ev,mun);
-  ED={mun:mun||"",ev,novo:!Object.keys(e.st).length,antes:e.st,detAntes:e.det,fontes:e.fontes,msg:null};
+  ED={mun:mun||"",ev,novo:!Object.keys(e.st).length,antes:e.st,detAntes:e.det,fontes:e.fontes,msg:null,pre:PRE};PRE=null;
+  if(ED.pre&&!ED.fontes.some(f=>/redes sociais|instagram/i.test(f)))ED.fontes=ED.fontes.concat("REDES SOCIAIS");
   showTab("edit");renderEditor();scrollTo({top:0,behavior:"smooth"});
 }
 function edDataISO(ev){const m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(ev||"");return m?`${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`:""}
@@ -1993,6 +2184,10 @@ function desenharCrits(){
   box.querySelectorAll(".edt").forEach(l=>{const cb=l.querySelector("input[type=checkbox]"),q=l.querySelector("input[type=number]");
     cb.onchange=()=>{if(q){q.disabled=!cb.checked;if(cb.checked&&!q.value)q.focus()}resumoEditor()};if(q)q.oninput=resumoEditor});
   box.querySelectorAll("textarea").forEach(t=>t.oninput=resumoEditor);
+  if(ED.pre){const P=ED.pre,cx=box.querySelector(`.edc[data-c="${P.c}"]`);
+    if(cx){const l=[...cx.querySelectorAll(".edt")].find(x=>x.dataset.t===P.t);if(l){const cb=l.querySelector("input[type=checkbox]"),q=l.querySelector("input[type=number]");cb.checked=true;if(q)q.disabled=false}
+      const ta=cx.querySelector("textarea");if(!ta.value.includes(P.link))ta.value=(ta.value.trim()?ta.value.trim()+"\n":"")+P.linha;
+      setTimeout(()=>cx.scrollIntoView({behavior:"smooth",block:"center"}),120)}}
   resumoEditor();
 }
 function coletarEditor(){
